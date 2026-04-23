@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "D84R7P8QF3.com.dime.app.Dime",
+        "paths": [
+          "/player/*",
+          "/team/*",
+          "/game/*"
+        ]
+      }
+    ]
+  }
+}

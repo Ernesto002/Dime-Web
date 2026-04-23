@@ -1,0 +1,44 @@
+# Snippet to paste into Dime-Backend/deploy/caddy/Caddyfile inside the
+# existing `$DIME_DOMAIN { ... }` site block. Adds static-site serving for
+# everything except /api/v1/* (which keeps its reverse_proxy).
+#
+# Structure:
+#   handle /api/v1/*        → existing uvicorn reverse_proxy
+#   handle /.well-known/*   → .well-known files (incl. apple-app-site-association)
+#   handle (default)        → static site at /opt/dime-web
+#
+# Paste inside: Dime-Backend/deploy/caddy/Caddyfile
+# Apply via:    Dime-Backend/deploy/scripts/redeploy.sh dime@<VM_IP>
+#               (redeploy.sh syncs caddy/ and reloads Caddy)
+
+# --- API (existing — unchanged) ---------------------------------------------
+handle /api/v1/* {
+    reverse_proxy 127.0.0.1:8000
+}
+
+# --- Universal Links / well-known -------------------------------------------
+# apple-app-site-association must be served:
+#   - at /.well-known/apple-app-site-association (no file extension)
+#   - with Content-Type: application/json
+#   - without redirects
+# iOS fetches this to decide whether universal links should open the app.
+handle /.well-known/* {
+    header Content-Type application/json
+    root * /opt/dime-web/.well-known
+    try_files {path} =404
+    file_server
+}
+
+# --- Static web (marketing + SEO pages) --------------------------------------
+handle {
+    root * /opt/dime-web
+    # Next.js static export with trailingSlash=true emits /player/lebron-james/index.html
+    # The default file_server handles index.html resolution automatically.
+    try_files {path} {path}/ /404.html
+    file_server
+    # Cache static assets aggressively; HTML moderately.
+    @assets path *.js *.css *.woff2 *.png *.jpg *.svg *.ico
+    header @assets Cache-Control "public, max-age=31536000, immutable"
+    @html path *.html /
+    header @html Cache-Control "public, max-age=300, must-revalidate"
+}
