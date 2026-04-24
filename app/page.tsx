@@ -6,7 +6,6 @@ import {
 } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { Rule } from "@/components/Rule";
-import { HeroHex } from "@/components/HeroHex";
 import { RotatingReadout } from "@/components/RotatingReadout";
 import { LiveTicker } from "@/components/LiveTicker";
 
@@ -32,6 +31,14 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-center gap-10 px-8 py-5 sm:px-12">
+        <a href="/" aria-label="Dime" className="inline-flex">
+          <img
+            src="/brand/dime-lockup-dark-transparent.png"
+            alt="Dime"
+            className="h-10 w-auto sm:h-12"
+            decoding="async"
+          />
+        </a>
         <NavLink href="#metrics">Metrics</NavLink>
         <NavLink href="#ios">Why iOS</NavLink>
         <NavLink href="#inside">Inside the app</NavLink>
@@ -61,17 +68,6 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
 function Hero() {
   return (
     <section className="relative min-h-[92vh] w-full overflow-hidden border-b border-film-hairline px-8 sm:px-12">
-      {/* Hex chart — full-bleed texture */}
-      <div className="pointer-events-none absolute inset-0 opacity-55">
-        <HeroHex />
-      </div>
-
-      {/* Dark gradient pull for headline legibility */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-film-ink via-film-ink/60 to-transparent"
-      />
-
       {/* The symbol — outline-only, bleeds top-right, structural not decorative */}
       <img
         src="/brand/dime-symbol.png"
@@ -81,19 +77,21 @@ function Hero() {
         decoding="async"
       />
 
-      {/* Top meta strip */}
+      {/* Top strip — real lockup on the left, domain label on the right */}
       <div className="relative z-10 flex items-center justify-between pt-10">
-        <span className="label-mono inline-flex items-center gap-3 text-film-cream/70">
-          <span className="live-dot" />
-          Season 2025–26
-        </span>
-        <span className="label-mono hidden text-film-cream/45 md:inline">
+        <img
+          src="/brand/dime-lockup-dark-transparent.png"
+          alt="Dime"
+          className="h-24 w-auto sm:h-32 lg:h-40"
+          decoding="async"
+        />
+        <span className="label-mono hidden text-film-cream/40 sm:block">
           dimestats.app
         </span>
       </div>
 
       {/* Headline — bottom-left anchor */}
-      <div className="relative z-10 flex min-h-[72vh] flex-col justify-end pb-16 pt-28 sm:pb-20">
+      <div className="relative z-10 flex min-h-[72vh] flex-col justify-end pb-16 pt-16 sm:pb-20">
         <h1 className="font-display text-[clamp(4rem,12vw,11rem)] font-black uppercase leading-[0.88] tracking-[-0.01em] text-film-cream">
           The app<br />
           that watches<br />
@@ -159,13 +157,141 @@ function PreviewVoice() {
           </blockquote>
           <div className="mt-8 flex items-center justify-between border-t border-film-hairline pt-4">
             <span className="label-mono text-film-cream/45">
-              Sample · Generated pregame · Hourly refresh
+              Daily refresh · Live updates every quarter
             </span>
             <span className="label-mono text-film-cream/45">Apr 23, 2026</span>
           </div>
         </div>
       </Reveal>
+
+      <Reveal delay={300}>
+        <div className="mt-24 grid gap-12 border-t border-film-hairline pt-14 md:grid-cols-3 md:gap-10">
+          {/* Player spotlight */}
+          <div>
+            <div className="label-mono text-dime-orange">Player · Spotlight</div>
+            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
+              LeBron James
+            </h4>
+            <p className="label-mono mt-3 text-film-cream/50">
+              LAL · F · #23 · 41 yrs
+            </p>
+            <dl className="mt-8 grid grid-cols-2 gap-y-3 font-mono text-sm">
+              <StatRow k="PPG" v="24.1" />
+              <StatRow k="APG" v="7.2" />
+              <StatRow k="RPG" v="7.8" />
+              <StatRow k="FG%" v="51.2" />
+              <StatRow k="3P%" v="36.4" />
+              <StatRow k="USG%" v="28.5" />
+            </dl>
+            <div className="mt-8 border-t border-film-hairline pt-5">
+              <p className="label-mono mb-4 text-film-cream/45">Proprietary</p>
+              <dl className="grid grid-cols-2 gap-y-3 font-mono text-sm">
+                <StatRow k="Gravity" v="74" />
+                <StatRow k="Clutch Δ" v="+3.1" tone="pos" />
+                <StatRow k="Creation" v="82" />
+                <StatRow k="Shot Qual" v="+1.2" tone="pos" />
+              </dl>
+            </div>
+          </div>
+
+          {/* Team */}
+          <div>
+            <div className="label-mono text-dime-orange">Team · Season</div>
+            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
+              Los Angeles Lakers
+            </h4>
+            <p className="label-mono mt-3 text-film-cream/50">
+              5 seed · West · 82 GP
+            </p>
+            <dl className="mt-8 grid grid-cols-2 gap-y-3 font-mono text-sm">
+              <StatRow k="Record" v="48–34" />
+              <StatRow k="Home" v="27–14" />
+              <StatRow k="Away" v="21–20" />
+              <StatRow k="Net Rtg" v="+3.2" tone="pos" />
+              <StatRow k="Off Rtg" v="117.1" />
+              <StatRow k="Def Rtg" v="113.9" />
+              <StatRow k="Pace" v="99.4" />
+              <StatRow k="Clutch" v="26–14" />
+            </dl>
+            <div className="mt-8 border-t border-film-hairline pt-5">
+              <p className="label-mono mb-4 text-film-cream/45">vs DEN · Season</p>
+              <dl className="grid grid-cols-2 gap-y-3 font-mono text-sm">
+                <StatRow k="Series" v="2–2" />
+                <StatRow k="Net Rtg" v="−1.7" tone="neg" />
+              </dl>
+            </div>
+          </div>
+
+          {/* Postseason */}
+          <div>
+            <div className="label-mono text-dime-orange">Postseason · Round 1</div>
+            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
+              LAL 2 — DEN 1
+            </h4>
+            <p className="label-mono mt-3 text-film-cream/50">
+              Best of 7 · West bracket
+            </p>
+            <ul className="mt-8 space-y-4 font-mono text-sm">
+              <GameRow label="G1 · @ DEN" score="L 108–115" tone="neg" />
+              <GameRow label="G2 · @ DEN" score="W 112–110" tone="pos" />
+              <GameRow label="G3 · home" score="W 118–112" tone="pos" />
+              <li className="flex justify-between border-t border-film-hairline pt-4">
+                <span className="text-film-cream/45">G4 · Sat 4/25</span>
+                <span className="tabular-nums text-dime-orange">10:30 ET</span>
+              </li>
+            </ul>
+            <div className="mt-8 border-t border-film-hairline pt-5">
+              <p className="label-mono mb-3 text-film-cream/45">Projection</p>
+              <p className="text-sm leading-relaxed text-film-cream/70">
+                Monte Carlo has the series closing in 6 at 44%. A Game 4 win
+                puts the Lakers at 71% to advance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </section>
+  );
+}
+
+function StatRow({
+  k,
+  v,
+  tone = "neutral",
+}: {
+  k: string;
+  v: string;
+  tone?: "pos" | "neg" | "neutral";
+}) {
+  const toneClass =
+    tone === "pos"
+      ? "text-stat-positive"
+      : tone === "neg"
+        ? "text-stat-negative"
+        : "text-film-cream";
+  return (
+    <>
+      <dt className="text-film-cream/45">{k}</dt>
+      <dd className={`text-right tabular-nums ${toneClass}`}>{v}</dd>
+    </>
+  );
+}
+
+function GameRow({
+  label,
+  score,
+  tone,
+}: {
+  label: string;
+  score: string;
+  tone: "pos" | "neg";
+}) {
+  const toneClass = tone === "pos" ? "text-stat-positive" : "text-stat-negative";
+  return (
+    <li className="flex justify-between">
+      <span className="text-film-cream/45">{label}</span>
+      <span className={`tabular-nums ${toneClass}`}>{score}</span>
+    </li>
   );
 }
 
@@ -189,7 +315,7 @@ function Metrics() {
       {/* Vertical chapter marker */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-8 top-28 hidden select-none font-display text-[120px] font-black uppercase leading-none tracking-tight text-film-hairline md:block"
+        className="pointer-events-none absolute right-8 top-12 hidden select-none font-display text-[120px] font-black uppercase leading-none tracking-tight text-film-hairline md:block"
         style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
       >
         Metrics
@@ -464,14 +590,34 @@ function CtaSection() {
       id="download"
       className="relative flex min-h-[100vh] w-full items-center overflow-hidden bg-dime-orange px-8 py-24 sm:px-16"
     >
-      {/* Wordmark top-left — black text on orange, transparent bg */}
-      <img
-        src="/brand/dime-wordmark-light.png"
-        alt="Dime"
-        height={28}
-        className="absolute left-8 top-10 h-7 w-auto sm:left-16"
-        decoding="async"
-      />
+      {/* Basketball half-court — line art, 3-pt arc opens toward the headline */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 470 500"
+        fill="none"
+        stroke="#000"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="pointer-events-none absolute right-4 top-[40%] h-[52vw] max-h-[560px] w-auto -translate-y-1/2 select-none sm:right-10"
+      >
+        {/* Court boundary */}
+        <rect x="2" y="2" width="466" height="496" />
+        {/* Half-court line — partial center circle on the left edge */}
+        <path d="M 2 190 A 60 60 0 0 1 2 310" />
+        {/* 3-point line — corner lines + arc */}
+        <path d="M 470 30 L 328 30 A 237.5 237.5 0 0 0 328 470 L 470 470" />
+        {/* Paint / key */}
+        <rect x="280" y="170" width="190" height="160" />
+        {/* Free-throw circle */}
+        <circle cx="280" cy="250" r="60" />
+        {/* Restricted-area arc */}
+        <path d="M 417.5 210 A 40 40 0 0 0 417.5 290" />
+        {/* Rim */}
+        <circle cx="417.5" cy="250" r="9" />
+        {/* Backboard */}
+        <line x1="430" y1="220" x2="430" y2="280" strokeWidth="5" />
+      </svg>
 
       <div className="relative z-10 w-full">
         <h2 className="font-display text-[clamp(6rem,18vw,16rem)] font-black uppercase leading-[0.85] tracking-[-0.02em] text-black">

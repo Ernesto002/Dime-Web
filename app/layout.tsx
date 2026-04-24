@@ -83,7 +83,6 @@ export default function RootLayout({
     >
       <body className="relative min-h-screen bg-film-ink text-film-cream">
         {children}
-        <div className="grain-fixed" aria-hidden="true" />
       </body>
     </html>
   );
