@@ -5,34 +5,23 @@ import {
   SAMPLE_PREVIEW,
 } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
-import { TiltCard } from "@/components/TiltCard";
-import { MagneticButton } from "@/components/MagneticButton";
+import { Rule } from "@/components/Rule";
+import { HeroHex } from "@/components/HeroHex";
+import { RotatingReadout } from "@/components/RotatingReadout";
 import { LiveTicker } from "@/components/LiveTicker";
-import { Typewriter } from "@/components/Typewriter";
-import { PhoneDemo } from "@/components/PhoneDemo";
-import { RelativeTime } from "@/components/RelativeTime";
-
-// Drop these files into public/screenshots/ to swap mocks for real ones.
-const NATIVE_SCREENSHOTS: Record<string, string | undefined> = {
-  "Lock Screen live scores": undefined,
-  "Home Screen widgets": undefined,
-  "Hey Siri, ask Dime": undefined,
-  "Shareable charts": undefined,
-};
 
 export default function LandingPage() {
   return (
     <>
       <Nav />
-      <main className="relative mx-auto max-w-7xl px-6 pb-32">
+      <main className="relative">
         <Hero />
-        <SocialProof />
         <PreviewVoice />
         <Metrics />
         <NativeFeatures />
         <AppTeasers />
       </main>
-      <FooterCTA />
+      <CtaSection />
       <SiteFoot />
     </>
   );
@@ -41,125 +30,415 @@ export default function LandingPage() {
 /* ============================================================ Nav */
 function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.04] bg-black/40 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+    <header className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/80 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-center gap-10 px-8 py-5 sm:px-12">
+        <NavLink href="#metrics">Metrics</NavLink>
+        <NavLink href="#ios">Why iOS</NavLink>
+        <NavLink href="#inside">Inside the app</NavLink>
         <a
-          href="/"
-          aria-label="Dime home"
-          className="group inline-flex items-center gap-2.5 transition-opacity hover:opacity-90"
+          href="#download"
+          className="label-mono text-dime-orange transition-opacity hover:opacity-75"
         >
-          <img
-            src="/brand/dime-symbol-180.png"
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9"
-            decoding="async"
-          />
-          <img
-            src="/brand/dime-wordmark-dark.png"
-            alt="Dime"
-            width={88}
-            height={30}
-            className="h-6 w-auto"
-            decoding="async"
-          />
+          ↓ Get Dime
         </a>
-        <div className="flex items-center gap-7">
-          <div className="hidden items-center gap-7 text-sm text-white/60 md:flex">
-            <a className="transition-colors hover:text-white" href="#metrics">
-              Metrics
-            </a>
-            <a className="transition-colors hover:text-white" href="#native">
-              Why iOS
-            </a>
-            <a className="transition-colors hover:text-white" href="#app">
-              Inside the app
-            </a>
-          </div>
-          <a
-            href="#cta"
-            className="inline-flex items-center rounded-full bg-dime-orange px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_32px_rgba(232,89,60,0.45)] transition-all hover:brightness-110"
-          >
-            Get Dime
-          </a>
-        </div>
       </nav>
     </header>
+  );
+}
+
+function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      className="label-mono text-film-cream/60 transition-colors hover:text-film-cream"
+    >
+      {children}
+    </a>
   );
 }
 
 /* ============================================================ Hero */
 function Hero() {
   return (
-    <section className="relative grid items-center gap-14 pt-16 sm:pt-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-28">
-      <div className="relative z-10">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-dime-orange/30 bg-dime-orange/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-dime-orange">
-            <span className="live-dot" />
-            Free · iOS 17+ · No ads, no paywall
-          </span>
-        </Reveal>
-
-        <Reveal delay={140}>
-          <h1 className="mt-8 text-balance text-[clamp(2.25rem,5.8vw,4.5rem)] font-bold leading-[1.02] tracking-tight">
-            NBA analytics that actually{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 bg-gradient-to-br from-dime-orange via-amber-400 to-dime-orange bg-[length:200%_100%] bg-clip-text text-transparent [animation:shimmer_4s_linear_infinite]">
-                says
-              </span>
-              <span className="absolute inset-x-0 bottom-1 -z-0 h-[0.3em] bg-dime-orange/25 blur-md" />
-            </span>{" "}
-            something.
-          </h1>
-        </Reveal>
-
-        <Reveal delay={220}>
-          <p className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-white/70">
-            Seven proprietary metrics nobody else computes. Pregame previews on
-            every game. Live scores on the Lock Screen. Built for fans who
-            watch every closeout possession.
-          </p>
-        </Reveal>
-
-        <Reveal delay={300}>
-          <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <MagneticButton
-              href="#cta"
-              ariaLabel="Download Dime on the App Store"
-            >
-              <AppStoreIcon />
-              <span className="flex flex-col items-start leading-tight">
-                <span className="text-[10px] font-normal text-black/60">
-                  Download on the
-                </span>
-                <span className="text-lg font-semibold">App Store</span>
-              </span>
-            </MagneticButton>
-            <div className="flex items-center gap-2 text-sm text-white/50">
-              <span className="live-dot" />
-              <span>TestFlight open · public release soon</span>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={380}>
-          <div className="mt-12 grid max-w-md grid-cols-3 gap-6">
-            <Stat label="Proprietary metrics" value={7} />
-            <Stat label="Teams tracked" value={30} />
-            <Stat label="Live-poll cadence" value={30} suffix="s" />
-          </div>
-        </Reveal>
+    <section className="relative min-h-[92vh] w-full overflow-hidden border-b border-film-hairline px-8 sm:px-12">
+      {/* Hex chart — full-bleed texture */}
+      <div className="pointer-events-none absolute inset-0 opacity-55">
+        <HeroHex />
       </div>
 
-      <Reveal delay={200} className="relative z-10">
-        <PhoneDemo />
+      {/* Dark gradient pull for headline legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-film-ink via-film-ink/60 to-transparent"
+      />
+
+      {/* The symbol — outline-only, bleeds top-right, structural not decorative */}
+      <img
+        src="/brand/dime-symbol.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-[760px] w-[760px] max-w-none select-none opacity-[0.07]"
+        decoding="async"
+      />
+
+      {/* Top meta strip */}
+      <div className="relative z-10 flex items-center justify-between pt-10">
+        <span className="label-mono inline-flex items-center gap-3 text-film-cream/70">
+          <span className="live-dot" />
+          Season 2025–26
+        </span>
+        <span className="label-mono hidden text-film-cream/45 md:inline">
+          dimestats.app
+        </span>
+      </div>
+
+      {/* Headline — bottom-left anchor */}
+      <div className="relative z-10 flex min-h-[72vh] flex-col justify-end pb-16 pt-28 sm:pb-20">
+        <h1 className="font-display text-[clamp(4rem,12vw,11rem)] font-black uppercase leading-[0.88] tracking-[-0.01em] text-film-cream">
+          The app<br />
+          that watches<br />
+          <span className="text-dime-orange">with you</span>
+        </h1>
+
+        <p className="mt-8 max-w-xl text-balance font-sans text-base leading-relaxed text-film-cream/70">
+          Seven proprietary metrics nobody else computes. Pregame previews on
+          every game. Live scores on the Lock Screen. Built for the fan who
+          watches every closeout possession.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href="#download"
+            className="label-mono inline-flex items-center gap-3 text-dime-orange transition-opacity hover:opacity-75"
+          >
+            Get Dime <span aria-hidden="true">→</span>
+          </a>
+          <span className="label-mono text-film-cream/55">
+            Free on iOS · TestFlight now
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom-right rotating readout */}
+      <div className="absolute bottom-10 right-8 z-10 hidden md:block sm:right-12">
+        <RotatingReadout />
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ Preview voice */
+function PreviewVoice() {
+  return (
+    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+      <Reveal>
+        <div className="label-mono text-dime-orange">01 · Voice</div>
+      </Reveal>
+      <Reveal delay={80}>
+        <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
+          Context the<br />
+          box score misses.
+        </h2>
+      </Reveal>
+      <Reveal delay={140}>
+        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
+          Every game on the slate gets a pregame read, a live update, and a
+          recap. Written fresh before tipoff with the matchup context that
+          actually matters.
+        </p>
+      </Reveal>
+
+      <Reveal delay={220}>
+        <div className="mt-16 max-w-4xl pr-8">
+          <div className="label-mono flex items-center gap-3 text-dime-orange">
+            <span className="live-dot" />
+            {SAMPLE_PREVIEW.matchup}
+          </div>
+          <blockquote className="mt-6 font-display text-[clamp(1.75rem,3.8vw,3rem)] font-bold uppercase leading-[1.05] tracking-[-0.005em] text-film-cream">
+            &ldquo;{SAMPLE_PREVIEW.body}&rdquo;
+          </blockquote>
+          <div className="mt-8 flex items-center justify-between border-t border-film-hairline pt-4">
+            <span className="label-mono text-film-cream/45">
+              Sample · Generated pregame · Hourly refresh
+            </span>
+            <span className="label-mono text-film-cream/45">Apr 23, 2026</span>
+          </div>
+        </div>
       </Reveal>
     </section>
   );
 }
 
-function Stat({
+/* ============================================================ Metrics */
+function Metrics() {
+  const demos: Record<string, { value: string; tag: string; positive: boolean }> = {
+    gravity: { value: "78", tag: "ELITE", positive: true },
+    clutch: { value: "+6.2", tag: "PRESSURE UP", positive: true },
+    load: { value: "61", tag: "WARNING", positive: false },
+    shot_quality: { value: "+1.6", tag: "OVERPERFORMING", positive: true },
+    creation: { value: "82", tag: "PRIMARY", positive: true },
+    defense: { value: "+2.1", tag: "RIM SHRINKS", positive: true },
+    aging: { value: "+0.3", tag: "HOLDING UP", positive: true },
+  };
+
+  return (
+    <section
+      id="metrics"
+      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
+    >
+      {/* Vertical chapter marker */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-8 top-28 hidden select-none font-display text-[120px] font-black uppercase leading-none tracking-tight text-film-hairline md:block"
+        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+      >
+        Metrics
+      </div>
+
+      <Reveal>
+        <div className="label-mono text-dime-orange">02 · The moat</div>
+      </Reveal>
+      <Reveal delay={80}>
+        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
+          Seven metrics<br />
+          nobody else computes.
+        </h2>
+      </Reveal>
+      <Reveal delay={140}>
+        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
+          Every metric has a plain-English explanation built in. Tap any badge
+          in the app to see exactly how the number is derived from raw data.
+        </p>
+      </Reveal>
+
+      <div className="mt-16">
+        <Rule strong />
+        <ul>
+          {PROPRIETARY_METRICS.map((m, i) => {
+            const d = demos[m.key];
+            const tone = d.positive ? "text-stat-positive" : "text-stat-negative";
+            return (
+              <li key={m.key}>
+                <Reveal delay={i * 30}>
+                  <div className="grid grid-cols-[56px_1fr] items-baseline gap-x-6 py-8 md:grid-cols-[80px_1.2fr_1fr_180px]">
+                    <span className="font-mono text-3xl font-medium text-dime-orange md:text-4xl">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-[1] tracking-tight text-film-cream">
+                        {m.name}
+                      </h3>
+                      <p className="label-mono mt-3 text-film-cream/45">
+                        Range · {m.range}
+                      </p>
+                    </div>
+                    <p className="col-span-2 mt-4 max-w-xl text-sm leading-relaxed text-film-cream/65 md:col-span-1 md:col-start-3 md:mt-0">
+                      {m.description}
+                    </p>
+                    <div className="col-span-2 mt-5 flex items-baseline gap-3 md:col-span-1 md:col-start-4 md:mt-0 md:justify-end">
+                      <span
+                        className={`font-mono text-3xl font-medium tabular-nums ${tone}`}
+                      >
+                        {d.value}
+                      </span>
+                      <span className={`label-mono ${tone}`}>{d.tag}</span>
+                    </div>
+                  </div>
+                </Reveal>
+                <Rule />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="mt-16 max-w-3xl">
+        <p className="text-sm leading-relaxed text-film-cream/55">
+          Plus the composites built on top of these: projection cones, archetype
+          clusters, matchup edge. Computed nightly against every possession in
+          the 2025–26 season.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ Why iOS */
+function NativeFeatures() {
+  return (
+    <section
+      id="ios"
+      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
+    >
+      <Reveal>
+        <div className="label-mono text-dime-orange">03 · Why iOS</div>
+      </Reveal>
+      <Reveal delay={80}>
+        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
+          Things a web app<br />
+          physically can&apos;t do.
+        </h2>
+      </Reveal>
+
+      <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-12">
+        {/* Left — Dynamic Island mock */}
+        <Reveal delay={120}>
+          <div className="relative">
+            <div className="label-mono text-film-cream/45">
+              LOCK SCREEN · LIVE ACTIVITY
+            </div>
+            <div className="mt-8 flex justify-center pt-8">
+              <DynamicIslandMock />
+            </div>
+            <p className="mx-auto mt-12 max-w-sm text-center text-sm leading-relaxed text-film-cream/65">
+              Score, quarter, clock, and win probability on the Lock Screen and
+              Dynamic Island the entire game. Updates every 30 seconds via push.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Right — numbered capabilities */}
+        <div className="mt-16 md:mt-24">
+          {IOS_NATIVE_FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={i * 60}>
+              <div className="py-6">
+                <div className="flex items-baseline gap-5">
+                  <span className="font-mono text-xl text-dime-orange">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-film-cream md:text-3xl">
+                    {f.title}
+                  </h3>
+                </div>
+                <p className="mt-3 pl-10 text-sm leading-relaxed text-film-cream/65">
+                  {f.description}
+                </p>
+              </div>
+              <Rule />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DynamicIslandMock() {
+  return (
+    <div
+      className="relative flex items-center gap-4 rounded-full bg-black px-6 py-3 ring-1 ring-film-hairline"
+      style={{ minWidth: 300 }}
+    >
+      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-black ring-1 ring-dime-orange/40">
+        <img
+          src="/brand/dime-symbol-64.png"
+          alt=""
+          width={22}
+          height={22}
+          className="h-[22px] w-[22px]"
+          decoding="async"
+          loading="lazy"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-1">
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[13px] font-semibold tabular-nums text-film-cream">
+            NYK 98 &middot; ATL 102
+          </span>
+          <span className="label-mono text-dime-orange">
+            <span className="live-dot mr-1.5 inline-block align-middle" />
+            LIVE
+          </span>
+        </div>
+        <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-film-hairline">
+          <div
+            className="absolute inset-y-0 left-0 bg-dime-orange"
+            style={{ width: "62%" }}
+          />
+        </div>
+        <div className="flex items-center justify-between font-mono text-[10px] text-film-cream/55">
+          <span>Q4 · 2:48</span>
+          <span>WIN % 62</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ Inside the app */
+function AppTeasers() {
+  // 2x2 asymmetric editorial grid — alternating wide/narrow.
+  const cells = [
+    { ...APP_TEASERS[0], span: "wide" },
+    { ...APP_TEASERS[1], span: "narrow" },
+    { ...APP_TEASERS[2], span: "narrow" },
+    { ...APP_TEASERS[3], span: "wide" },
+    { ...APP_TEASERS[4], span: "wide" },
+    { ...APP_TEASERS[5], span: "narrow" },
+  ];
+
+  return (
+    <section
+      id="inside"
+      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
+    >
+      <Reveal>
+        <div className="label-mono text-dime-orange">04 · Inside</div>
+      </Reveal>
+      <Reveal delay={80}>
+        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
+          The full picture<br />
+          lives on your phone.
+        </h2>
+      </Reveal>
+      <Reveal delay={140}>
+        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
+          This site surfaces the premise. Everything below runs inside the app
+          against live NBA data.
+        </p>
+      </Reveal>
+
+      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-5">
+        {cells.map((c, i) => (
+          <Reveal
+            key={c.title}
+            delay={i * 50}
+            className={
+              c.span === "wide" ? "md:col-span-3" : "md:col-span-2"
+            }
+          >
+            <div className="h-full">
+              <div className="label-mono text-dime-orange">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
+                {c.title}
+              </h3>
+              <Rule className="mt-6" />
+              <p className="mt-5 text-sm leading-relaxed text-film-cream/65">
+                {c.description}
+              </p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mt-20 flex items-center gap-4">
+        <p className="label-mono text-film-cream/50">Every pixel</p>
+        <Rule className="max-w-[120px]" />
+        <p className="label-mono text-film-cream/50">runs on real data</p>
+      </div>
+
+      <div className="mt-12 grid grid-cols-3 gap-10 md:max-w-lg">
+        <StatBig label="Proprietary metrics" value={7} />
+        <StatBig label="Teams tracked" value={30} />
+        <StatBig label="Live-poll cadence" value={30} suffix="s" />
+      </div>
+    </section>
+  );
+}
+
+function StatBig({
   label,
   value,
   suffix = "",
@@ -170,626 +449,101 @@ function Stat({
 }) {
   return (
     <div>
-      <p className="text-3xl font-bold tabular-nums text-white">
+      <p className="font-mono text-4xl font-medium tabular-nums text-film-cream">
         <LiveTicker value={value} suffix={suffix} />
       </p>
-      <p className="mt-1 text-[11px] uppercase tracking-wider text-white/40">
-        {label}
-      </p>
+      <p className="label-mono mt-2 text-film-cream/45">{label}</p>
     </div>
   );
 }
 
-/* ============================================================ Social proof */
-function SocialProof() {
-  const lines = [
-    "Hex shot charts · 23 zones",
-    "Monte Carlo · 10,000 paths",
-    "Live Activities · 30s push",
-    "Previews · every game",
-    "Radar profiles · 6 axes",
-    "Win probability · live",
-  ];
+/* ============================================================ CTA */
+function CtaSection() {
   return (
-    <section className="mt-24 sm:mt-28">
-      <div className="marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="marquee-track">
-          {[...lines, ...lines].map((l, i) => (
-            <span
-              key={i}
-              className="mx-10 inline-flex items-center gap-3 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-white/45"
-            >
-              <BrandMark size={16} />
-              {l}
+    <section
+      id="download"
+      className="relative flex min-h-[100vh] w-full items-center overflow-hidden bg-dime-orange px-8 py-24 sm:px-16"
+    >
+      {/* Wordmark top-left — black text on orange, transparent bg */}
+      <img
+        src="/brand/dime-wordmark-light.png"
+        alt="Dime"
+        height={28}
+        className="absolute left-8 top-10 h-7 w-auto sm:left-16"
+        decoding="async"
+      />
+
+      <div className="relative z-10 w-full">
+        <h2 className="font-display text-[clamp(6rem,18vw,16rem)] font-black uppercase leading-[0.85] tracking-[-0.02em] text-black">
+          Dime<br />
+          is<br />
+          free.
+        </h2>
+        <p className="mt-10 max-w-lg font-sans text-lg leading-relaxed text-black/80">
+          No ads. No paywall. No subscription. NBA analytics for people who
+          actually watch the game.
+        </p>
+
+        <div className="mt-12 flex flex-wrap items-center gap-6">
+          <a
+            href="#"
+            aria-label="Download Dime on the App Store"
+            className="inline-flex items-center gap-3 rounded-md bg-black px-6 py-4 text-white transition-transform hover:-translate-y-0.5"
+          >
+            <AppStoreIcon />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-[10px] font-normal opacity-70">
+                Download on the
+              </span>
+              <span className="text-lg font-semibold">App Store</span>
             </span>
-          ))}
+          </a>
+          <span className="label-mono text-black/70">
+            Coming soon · TestFlight open
+          </span>
         </div>
       </div>
     </section>
   );
 }
 
-/* ============================================================ Preview voice */
-function PreviewVoice() {
+/* ============================================================ Footer */
+function SiteFoot() {
   return (
-    <section className="cv-auto relative mt-32">
-      <Reveal>
-        <SectionHeader
-          eyebrow="Every game, every night"
-          title="Context the box score misses."
-          subtitle="Every game on the slate gets a pregame read, a live update, and a recap. Written fresh before tipoff with the matchup context that actually matters."
-        />
-      </Reveal>
-
-      <Reveal delay={120}>
-        <figure className="relative mx-auto mt-14 max-w-3xl">
-          <CornerAccent className="left-0 top-0" />
-          <CornerAccent className="right-0 top-0 rotate-90" />
-          <CornerAccent className="bottom-0 left-0 -rotate-90" />
-          <CornerAccent className="bottom-0 right-0 rotate-180" />
-
-          <div className="glass-strong relative overflow-hidden rounded-3xl p-10 sm:p-14">
-            <div className="relative">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-dime-orange">
-                <span className="inline-flex items-center gap-2">
-                  <span className="live-dot" />
-                  {SAMPLE_PREVIEW.matchup}
-                </span>
-              </p>
-              <blockquote className="mt-6 text-balance text-2xl leading-snug text-white sm:text-3xl">
-                <Typewriter text={SAMPLE_PREVIEW.body} speed={18} />
-              </blockquote>
-              <figcaption className="mt-8 flex items-center justify-between border-t border-white/5 pt-6">
-                <span className="inline-flex items-center gap-2 text-xs text-white/50">
-                  <BrandMark size={14} />
-                  Sample from inside the app
-                </span>
-                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/35">
-                  <span className="live-dot" />
-                  Generated <RelativeTime prefix="" />
-                </span>
-              </figcaption>
-            </div>
-          </div>
-        </figure>
-      </Reveal>
-    </section>
-  );
-}
-
-function CornerAccent({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      className={`absolute ${className}`}
-    >
-      <path d="M0 0 L18 0 M0 0 L0 18" stroke="#E8593C" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-/* ============================================================ Metrics */
-function Metrics() {
-  const demos: Record<string, { fill: number; color: string; readout: string }> =
-    {
-      gravity: { fill: 0.78, color: "#E8593C", readout: "78 · elite" },
-      clutch: { fill: 0.72, color: "#1D9E75", readout: "+6.2 · pressure up" },
-      load: { fill: 0.61, color: "#E8593C", readout: "61 · warning" },
-      shot_quality: {
-        fill: 0.66,
-        color: "#1D9E75",
-        readout: "+1.6 · overperforming",
-      },
-      creation: { fill: 0.82, color: "#C68642", readout: "82 · primary" },
-      defense: { fill: 0.7, color: "#1D9E75", readout: "+2.1 · rim shrinks" },
-      aging: { fill: 0.55, color: "#888780", readout: "+0.3 · holding up" },
-    };
-
-  return (
-    <section id="metrics" className="cv-auto mt-32 scroll-mt-24">
-      <Reveal>
-        <SectionHeader
-          eyebrow="The moat"
-          title="Seven metrics nobody else computes."
-          subtitle="Every metric has a plain-English explanation built in. Tap any badge in the app to see exactly how the number is derived from the raw data."
-        />
-      </Reveal>
-
-      <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {PROPRIETARY_METRICS.map((m, i) => {
-          const d = demos[m.key];
-          return (
-            <Reveal as="li" key={m.key} delay={i * 40}>
-              <TiltCard className="group h-full rounded-2xl">
-                <div className="glass relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 group-hover:border-dime-orange/30">
-                  <div className="relative">
-                    <div className="flex items-start justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-dime-orange">
-                        {m.range}
-                      </span>
-                      <span className="font-mono text-[10px] text-white/25">
-                        0{i + 1}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-semibold tracking-tight">
-                      {m.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/65">
-                      {m.description}
-                    </p>
-
-                    <div className="mt-6">
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                        <div
-                          className="h-full rounded-full transition-all duration-[900ms] ease-out group-hover:brightness-125"
-                          style={{
-                            width: `${Math.round(d.fill * 100)}%`,
-                            background: `linear-gradient(90deg, ${d.color}, ${d.color}aa)`,
-                            boxShadow: `0 0 12px ${d.color}55`,
-                          }}
-                        />
-                      </div>
-                      <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-white/40">
-                        Sample · {d.readout}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            </Reveal>
-          );
-        })}
-
-        <Reveal as="li" delay={PROPRIETARY_METRICS.length * 40}>
-          <div className="relative flex h-full min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-white/10 bg-white/[0.01] p-6 text-center">
-            <img
-              src="/brand/dime-symbol-180.png"
-              alt=""
-              width={72}
-              height={72}
-              className="h-16 w-16 drop-shadow-[0_0_32px_rgba(232,89,60,0.4)]"
-              decoding="async"
-              loading="lazy"
-            />
-            <p className="text-sm text-white/60">
-              Plus the composites built on top of these: projection cones,
-              archetype clusters, matchup edge.
-            </p>
-          </div>
-        </Reveal>
-      </ul>
-    </section>
-  );
-}
-
-/* ============================================================ Native */
-function NativeFeatures() {
-  const mocks = [
-    <LockScreenVisual key="lock" />,
-    <WidgetVisual key="widget" />,
-    <SiriVisual key="siri" />,
-    <ShareVisual key="share" />,
-  ];
-
-  return (
-    <section id="native" className="cv-auto mt-32 scroll-mt-24">
-      <Reveal>
-        <SectionHeader
-          eyebrow="Why iOS"
-          title="Things a web app physically can't do."
-          subtitle="Dime uses the surfaces the OS gives you. That is why it is a native iOS app, not a website wearing a shell."
-        />
-      </Reveal>
-
-      <ul className="mt-14 grid gap-5 sm:grid-cols-2">
-        {IOS_NATIVE_FEATURES.map((f, i) => {
-          const shot = NATIVE_SCREENSHOTS[f.title];
-          return (
-            <Reveal as="li" key={f.title} delay={i * 60}>
-              <TiltCard className="group h-full rounded-2xl" max={5}>
-                <div className="glass relative h-full overflow-hidden rounded-2xl p-6">
-                  <div className="mb-6 flex h-44 items-center justify-center overflow-hidden">
-                    {shot ? (
-                      <img
-                        src={shot}
-                        alt={f.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="max-h-full object-contain"
-                      />
-                    ) : (
-                      mocks[i]
-                    )}
-                  </div>
-                  <h3 className="text-lg font-semibold tracking-tight">
-                    {f.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">
-                    {f.description}
-                  </p>
-                </div>
-              </TiltCard>
-            </Reveal>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
-function LockScreenVisual() {
-  return (
-    <div className="relative h-full w-48 rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 p-2 ring-1 ring-white/10">
-      <div className="mt-1 text-center text-[10px] text-white/50">
-        9:41 · Tue 23
-      </div>
-      <div className="mt-2 flex items-center gap-2 rounded-lg bg-black/60 p-2">
-        <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md bg-black ring-1 ring-dime-orange/40">
+    <footer className="relative border-t border-film-hairline bg-film-ink px-8 py-10 sm:px-12">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
           <img
-            src="/brand/dime-symbol-64.png"
+            src="/brand/dime-symbol.png"
             alt=""
-            width={22}
-            height={22}
-            className="h-[22px] w-[22px]"
+            aria-hidden="true"
+            width={48}
+            height={48}
+            className="h-12 w-12 opacity-45"
             decoding="async"
             loading="lazy"
           />
+          <span className="label-mono text-film-cream/45">
+            Built on No Sleep &nbsp;·&nbsp; © {new Date().getFullYear()}
+          </span>
         </div>
-        <div className="flex-1">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-white">
-            <span>NYK 98 · ATL 102</span>
-            <span className="text-red-400">LIVE</span>
-          </div>
-          <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full bg-dime-orange"
-              style={{
-                width: "62%",
-                animation: "fade-in 1s var(--ease-out-expo) both",
-              }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function WidgetVisual() {
-  return (
-    <div className="relative grid w-44 grid-cols-2 gap-2">
-      <div className="aspect-square rounded-xl bg-gradient-to-br from-neutral-800 to-neutral-950 p-2 ring-1 ring-white/10">
-        <div className="flex items-center gap-1">
-          <img
-            src="/brand/dime-symbol-64.png"
-            alt=""
-            width={10}
-            height={10}
-            className="h-2.5 w-2.5"
-            decoding="async"
-          />
-          <p className="text-[8px] uppercase tracking-widest text-dime-orange">
-            Stat
-          </p>
-        </div>
-        <p className="mt-1 text-2xl font-bold leading-none text-white">63</p>
-        <p className="mt-1 text-[8px] text-white/60">SGA PPG · L5</p>
-      </div>
-      <div className="aspect-square rounded-xl bg-gradient-to-br from-neutral-800 to-neutral-950 p-2 ring-1 ring-white/10">
-        <div className="flex items-center gap-1">
-          <img
-            src="/brand/dime-symbol-64.png"
-            alt=""
-            width={10}
-            height={10}
-            className="h-2.5 w-2.5"
-            decoding="async"
-          />
-          <p className="text-[8px] uppercase tracking-widest text-dime-orange">
-            Top 3
-          </p>
-        </div>
-        <ul className="mt-1 space-y-0.5 text-[9px] text-white">
-          <li className="flex justify-between">
-            <span>1 JOK</span>
-            <span className="tabular-nums">31.2</span>
-          </li>
-          <li className="flex justify-between">
-            <span>2 SGA</span>
-            <span className="tabular-nums">30.8</span>
-          </li>
-          <li className="flex justify-between">
-            <span>3 LUK</span>
-            <span className="tabular-nums">29.4</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-function SiriVisual() {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center">
-      <div
-        className="relative h-20 w-20 rounded-full bg-gradient-to-br from-dime-orange via-fuchsia-500 to-purple-600"
-        style={{ animation: "float-slow 4s ease-in-out infinite" }}
-      />
-      <div className="absolute flex flex-col items-center text-center">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/60">
-          Hey Siri
-        </p>
-        <p className="mt-1 text-xs font-semibold text-white">"Curry stats"</p>
-      </div>
-    </div>
-  );
-}
-
-function ShareVisual() {
-  return (
-    <div className="relative flex h-full w-48 items-end justify-center">
-      <div className="relative w-full rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 p-2 ring-1 ring-white/10">
-        <div className="flex gap-2">
-          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-dime-orange/20 ring-1 ring-dime-orange/40">
-            <img
-              src="/brand/dime-symbol-64.png"
-              alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7"
-              decoding="async"
-            />
-          </div>
-          <div className="flex-1 space-y-1">
-            <div className="h-1.5 w-full rounded-full bg-white/10" />
-            <div className="h-1.5 w-2/3 rounded-full bg-white/10" />
-            <div className="h-1.5 w-1/2 rounded-full bg-white/10" />
-          </div>
-        </div>
-        <div className="mt-2 flex gap-1.5">
-          {["iMessage", "X", "IG", "Save"].map((l, i) => (
-            <div
-              key={l}
-              className="flex-1 rounded-md bg-white/5 py-1 text-center text-[8px] text-white/60"
-              style={{
-                animation: `ticker-in 400ms var(--ease-out-expo) ${
-                  i * 120
-                }ms both`,
-              }}
-            >
-              {l}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ============================================================ Teasers */
-function AppTeasers() {
-  const rowA = APP_TEASERS.slice(0, 3);
-  const rowB = APP_TEASERS.slice(3);
-
-  return (
-    <section id="app" className="cv-auto mt-32 scroll-mt-24">
-      <Reveal>
-        <SectionHeader
-          eyebrow="What the app does that this page does not"
-          title="The full picture lives on your phone."
-          subtitle="This site surfaces the premise. Everything below runs inside the app against live NBA data."
-        />
-      </Reveal>
-
-      <div className="mt-14 space-y-5 [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
-        <TeaserMarquee items={[...rowA, ...rowA, ...rowA]} direction="left" />
-        <TeaserMarquee items={[...rowB, ...rowB, ...rowB]} direction="right" />
-      </div>
-
-      <p className="mt-10 flex items-center justify-center gap-2 text-sm text-white/45">
-        Download
-        <img
-          src="/brand/dime-wordmark-dark.png"
-          alt="Dime"
-          width={60}
-          height={22}
-          className="inline-block h-5 w-auto opacity-80"
-          decoding="async"
-          loading="lazy"
-        />
-        to use all of it.
-      </p>
-    </section>
-  );
-}
-
-function TeaserMarquee({
-  items,
-  direction,
-}: {
-  items: { title: string; description: string }[];
-  direction: "left" | "right";
-}) {
-  return (
-    <div className="marquee overflow-hidden">
-      <div
-        className="marquee-track gap-5"
-        style={
-          direction === "right" ? { animationDirection: "reverse" } : undefined
-        }
-      >
-        {items.map((t, i) => (
-          <div
-            key={`${t.title}-${i}`}
-            className="glass group relative w-[340px] flex-shrink-0 rounded-2xl p-5 transition-colors duration-300 hover:border-dime-orange/30"
-          >
-            <div className="flex items-start justify-between">
-              <h4 className="text-base font-semibold text-white">{t.title}</h4>
-              <span className="text-dime-orange opacity-0 transition-opacity group-hover:opacity-100">
-                →
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
-              {t.description}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ============================================================ Footer CTA */
-function FooterCTA() {
-  return (
-    <footer
-      id="cta"
-      className="relative mx-auto mt-32 max-w-7xl overflow-hidden px-6"
-    >
-      <div className="relative overflow-hidden rounded-[40px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent px-8 py-24 text-center sm:px-16 sm:py-32">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-dime-orange/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 bottom-0 h-96 w-96 rounded-full bg-purple-600/15 blur-3xl"
-        />
-
-
-        <div className="relative z-10">
-          <Reveal>
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-dime-orange">
-              <span className="live-dot" />
-              For the fan who watches every closeout possession
-            </p>
-          </Reveal>
-          <Reveal delay={160}>
-            <h2 className="mx-auto mt-6 max-w-3xl text-balance text-[clamp(2rem,5vw,4rem)] font-bold leading-[1.05] tracking-tight">
-              Download the app every serious NBA fan wishes already existed.
-            </h2>
-          </Reveal>
-          <Reveal delay={240}>
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <MagneticButton
-                href="#"
-                ariaLabel="Download Dime on the App Store"
-              >
-                <AppStoreIcon />
-                <span className="flex flex-col items-start leading-tight">
-                  <span className="text-[10px] font-normal text-black/60">
-                    Download on the
-                  </span>
-                  <span className="text-lg font-semibold">App Store</span>
-                </span>
-              </MagneticButton>
-              <p className="flex items-center gap-2 text-sm text-white/50">
-                <span className="live-dot" />
-                Coming soon · TestFlight now
-              </p>
-            </div>
-          </Reveal>
-        </div>
+        <nav className="flex items-center gap-8">
+          <a href="#metrics" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
+            Metrics
+          </a>
+          <a href="#ios" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
+            Why iOS
+          </a>
+          <a href="#inside" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
+            Inside
+          </a>
+        </nav>
       </div>
     </footer>
   );
 }
 
-/* ============================================================ Site foot */
-function SiteFoot() {
-  return (
-    <section className="relative mt-24 pb-20 pt-14">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div className="flex items-center gap-3">
-          <img
-            src="/brand/dime-symbol-180.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-8 w-8"
-            decoding="async"
-            loading="lazy"
-          />
-          <img
-            src="/brand/dime-wordmark-dark.png"
-            alt="Dime"
-            width={72}
-            height={24}
-            className="h-5 w-auto opacity-80"
-            decoding="async"
-            loading="lazy"
-          />
-          <span className="ml-4 text-xs text-white/35">
-            Built on No Sleep · © {new Date().getFullYear()}
-          </span>
-        </div>
-        <div className="flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">
-          <a href="#metrics" className="transition-colors hover:text-white/70">
-            Metrics
-          </a>
-          <a href="#native" className="transition-colors hover:text-white/70">
-            Why iOS
-          </a>
-          <a href="#app" className="transition-colors hover:text-white/70">
-            Inside
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ============================================================ Bits */
-function BrandMark({
-  size = 14,
-  className = "",
-}: {
-  size?: number;
-  className?: string;
-}) {
-  return (
-    <img
-      src="/brand/dime-symbol-64.png"
-      alt=""
-      width={size}
-      height={size}
-      style={{ width: size, height: size }}
-      className={`inline-block align-[-0.15em] ${className}`}
-      decoding="async"
-      loading="lazy"
-    />
-  );
-}
-
-function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <div className="relative text-center">
-      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-dime-orange">
-        <span className="h-1 w-1 rounded-full bg-dime-orange" />
-        {eyebrow}
-      </span>
-      <h2 className="mt-5 text-balance text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-tight">
-        {title}
-      </h2>
-      <p className="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-white/60">
-        {subtitle}
-      </p>
-    </div>
-  );
-}
-
 function AppStoreIcon() {
   return (
     <svg
@@ -799,7 +553,7 @@ function AppStoreIcon() {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M17.05 20.28c-.98.95-2.05.88-3.08.41-1.09-.47-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.41C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.50-3.74 4.25z" />
+      <path d="M17.05 20.28c-.98.95-2.05.88-3.08.41-1.09-.47-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.41C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
     </svg>
   );
 }
