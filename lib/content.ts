@@ -137,6 +137,6 @@ export const APP_TEASERS: AppTeaser[] = [
 // output from 2026-04-23 pregame generation; same scraper writes a fresh
 // one for every game on the slate, hourly.
 export const SAMPLE_PREVIEW = {
-  matchup: "NYK at ATL · East First Round Game 3",
-  body: "Atlanta steals home court back on a one point win and the Knicks now face a real series problem.",
+  matchup: "DEN at LAL · West First Round Game 3",
+  body: "LeBron flips the script on Denver with a six point fourth quarter and the Nuggets title defense hits its first real crack.",
 };
