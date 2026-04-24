@@ -5,26 +5,33 @@ import type { Config } from "tailwindcss";
 // session. Single source of truth would require a shared JSON + codegen on
 // both sides — not worth it for five hex values.
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         dime: {
-          orange: "#E8593C",      // primary brand — Color.dimeOrange on iOS
-          court: "#C68642",       // warm wood
+          orange: "#E8540A", // primary brand — Color.dimeOrange on iOS
+          court: "#C68642",  // warm wood
         },
         stat: {
-          positive: "#1D9E75",    // green — Color.statPositive
-          negative: "#E24B4A",    // red  — Color.statNegative
-          neutral: "#888780",     // gray — Color.statNeutral
+          positive: "#3DAA7A",
+          negative: "#CC4444",
+          neutral: "#8A8478",
+        },
+        film: {
+          ink: "#0F0F12",         // late-night arena base
+          graphite: "#1C1C22",    // surface
+          scoreboard: "#252530",  // surface elevated
+          cream: "#F2EEE6",       // off-white print text
+          muted: "#8A8478",       // warm muted
+          hairline: "#2E2E38",    // rule lines
         },
       },
       fontFamily: {
-        // System stack — matches iOS native feel without shipping webfonts
+        display: ["var(--font-display)", "Impact", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
         sans: [
+          "var(--font-body)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Inter",
@@ -32,23 +39,12 @@ const config: Config = {
           "Roboto",
           "sans-serif",
         ],
-        mono: [
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "monospace",
-        ],
       },
       animation: {
         "fade-up": "fade-up 700ms var(--ease-out-expo) both",
         "fade-in": "fade-in 600ms var(--ease-out-expo) both",
-        "mesh-a": "mesh-drift-a 22s ease-in-out infinite",
-        "mesh-b": "mesh-drift-b 28s ease-in-out infinite",
-        "mesh-c": "mesh-drift-c 34s ease-in-out infinite",
-        "float-slow": "float-slow 6s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 2.4s ease-out infinite",
-        "ticker-in": "ticker-in 500ms var(--ease-out-expo) both",
-        "scan": "scan 3s ease-in-out infinite",
+        "tick-up": "tick-up 22s linear infinite",
+        "rule-draw": "rule-draw 700ms var(--ease-out-expo) both",
       },
     },
   },
