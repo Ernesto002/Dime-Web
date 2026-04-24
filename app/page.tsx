@@ -1,11 +1,18 @@
-import { PROPRIETARY_METRICS, IOS_NATIVE_FEATURES } from "@/lib/content";
+import {
+  PROPRIETARY_METRICS,
+  IOS_NATIVE_FEATURES,
+  APP_TEASERS,
+  SAMPLE_PREVIEW,
+} from "@/lib/content";
 
 export default function LandingPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 pb-24 pt-16 sm:pt-24">
       <Hero />
+      <PreviewVoice />
       <Metrics />
       <NativeFeatures />
+      <AppTeasers />
       <FooterCTA />
     </main>
   );
@@ -15,15 +22,15 @@ function Hero() {
   return (
     <section className="text-center">
       <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-dime-orange">
-        iOS · Free · No ads
+        Free · iOS 17+ · No ads, no paywall
       </p>
       <h1 className="mx-auto max-w-3xl text-balance text-5xl font-bold leading-tight tracking-tight sm:text-6xl">
-        NBA analytics for fans who actually watch the games.
+        NBA analytics that actually says something.
       </h1>
       <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-white/70">
-        Seven proprietary metrics you won&apos;t find in any other free app. Lock
-        Screen live scores. Shareable charts for Twitter. Built in SwiftUI for
-        iOS 17+, because the NBA app deserves to be native.
+        Seven proprietary metrics nobody else computes. AI pregame previews on
+        every game. Live scores on the Lock Screen. Built for fans who watch
+        every closeout possession.
       </p>
 
       <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -46,13 +53,39 @@ function Hero() {
   );
 }
 
+// Dime writes pregame / live / recap previews with a voice that doesn't
+// sound like a template. Showcasing a real sample is the tightest way to
+// communicate that without making readers find and tap one.
+function PreviewVoice() {
+  return (
+    <section className="mt-32">
+      <SectionHeader
+        eyebrow="Every game, every night"
+        title="Context the box score misses."
+        subtitle="Every game on the slate gets a pregame read, a live update, and a recap. Written fresh before tipoff with the matchup context that actually matters."
+      />
+      <figure className="mx-auto mt-12 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.02] p-8">
+        <p className="font-mono text-xs uppercase tracking-widest text-dime-orange">
+          {SAMPLE_PREVIEW.matchup}
+        </p>
+        <blockquote className="mt-4 text-xl leading-snug text-white sm:text-2xl">
+          {SAMPLE_PREVIEW.body}
+        </blockquote>
+        <figcaption className="mt-6 text-xs text-white/40">
+          Real output. Updated hourly per game across the league.
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
 function Metrics() {
   return (
     <section className="mt-32">
       <SectionHeader
         eyebrow="The moat"
-        title="Seven metrics nobody else has"
-        subtitle="Every stat has a plain-English explanation. Tap any badge in the app to see exactly how it's computed."
+        title="Seven metrics nobody else computes."
+        subtitle="Every metric has a plain-English explanation built in. Tap any badge in the app to see exactly how the number is derived from the raw data."
       />
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PROPRIETARY_METRICS.map((m) => (
@@ -78,9 +111,9 @@ function NativeFeatures() {
   return (
     <section className="mt-32">
       <SectionHeader
-        eyebrow="Why native matters"
-        title="Things a web app physically can't do"
-        subtitle="Dime uses every iOS surface the OS gives you. That's why it's an iOS app — not a website wearing a shell."
+        eyebrow="Why iOS"
+        title="Things a web app physically can't do."
+        subtitle="Dime uses the surfaces the OS gives you. That is why it is a native iOS app, not a website wearing a shell."
       />
       <ul className="mt-12 grid gap-4 sm:grid-cols-2">
         {IOS_NATIVE_FEATURES.map((f) => (
@@ -99,13 +132,61 @@ function NativeFeatures() {
   );
 }
 
+// Deliberate teaser. Names specific features that only exist in the app so
+// the reader knows what they get by downloading. Intentionally brief per
+// item: enough to intrigue, not enough to replicate on the web.
+function AppTeasers() {
+  return (
+    <section className="mt-32">
+      <SectionHeader
+        eyebrow="What the app does that this page does not"
+        title="The full picture lives on your phone."
+        subtitle="This site surfaces the premise. Everything below runs inside the app against live NBA data."
+      />
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {APP_TEASERS.map((t) => (
+          <li
+            key={t.title}
+            className="rounded-xl border border-white/10 bg-white/[0.02] p-6"
+          >
+            <h3 className="text-base font-semibold text-white">{t.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">
+              {t.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 text-center text-sm text-white/50">
+        Download Dime to use all of it.
+      </p>
+    </section>
+  );
+}
+
 function FooterCTA() {
   return (
     <footer className="mt-32 border-t border-white/10 pt-12 text-center">
       <p className="mx-auto max-w-xl text-balance text-2xl font-semibold">
-        Built for the fan who watches every game and reads every Zach Lowe column.
+        Built for the fan who reads every Zach Lowe column and watches every
+        closeout possession.
       </p>
-      <p className="mt-6 text-sm text-white/50">
+      <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <a
+          href="#"
+          aria-label="Download Dime on the App Store"
+          className="inline-flex items-center gap-3 rounded-xl bg-white px-6 py-3 text-base font-semibold text-black transition hover:bg-white/90"
+        >
+          <AppStoreIcon />
+          <span className="flex flex-col items-start leading-tight">
+            <span className="text-xs font-normal text-black/60">
+              Download on the
+            </span>
+            <span className="text-lg font-semibold">App Store</span>
+          </span>
+        </a>
+        <p className="text-sm text-white/50">Coming soon · TestFlight now</p>
+      </div>
+      <p className="mt-16 text-sm text-white/40">
         Dime · Built by Ernesto Ramirez · © {new Date().getFullYear()}
       </p>
     </footer>
