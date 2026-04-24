@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { api } from "@/lib/api";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const teams = await api.safeTeams();
+  return teams.map((t) => ({ slug: t.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const team = await api.team(slug);
+    return {
+      title: `${team.city} ${team.name} — Dime`,
+      description: `Live record, net rating, and conference rank for the ${team.city} ${team.name}.`,
+    };
+  } catch {
+    return { title: "Team — Dime" };
+  }
+}
+
+export default async function TeamPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  let team;
+  try {
+    team = await api.team(slug);
+  } catch {
+    notFound();
+  }
+
+  const teamColorStyle = { backgroundColor: team.primaryColorHex };
+
+  return (
+    <main className="mx-auto max-w-4xl px-6 pb-24 pt-12">
+      <a href="/" className="text-sm text-white/50 hover:text-white/80">
+        ← Dime home
+      </a>
+
+      <header className="mt-6 flex items-center gap-6">
+        <div
+          className="flex h-20 w-20 items-center justify-center rounded-2xl text-3xl font-bold text-white shadow-lg"
+          style={teamColorStyle}
+        >
+          {team.abbreviation}
+        </div>
+        <div>
+          <p className="text-xs font-mono uppercase tracking-widest text-dime-orange">
+            {team.conference} · {team.division}
+          </p>
+          <h1 className="mt-1 text-4xl font-bold tracking-tight sm:text-5xl">
+            {team.city} {team.name}
+          </h1>
+          <p className="mt-2 text-sm text-white/60">{team.arenaName}</p>
+        </div>
+      </header>
+
+      <section className="mt-12 grid gap-4 sm:grid-cols-4">
+        <StatCard
+          label="Record"
+          value={`${team.wins}-${team.losses}`}
+        />
+        <StatCard
+          label="Conf. Rank"
+          value={`#${team.conferenceRank}`}
+        />
+        <StatCard
+          label="Net Rating"
+          value={formatSigned(team.netRating)}
+        />
+        <StatCard label="Founded" value={team.foundedYear.toString()} />
+      </section>
+
+      <section className="mt-16 rounded-xl border border-dime-orange/30 bg-dime-orange/5 p-6 text-center">
+        <p className="text-sm text-white/70">
+          Lineup efficiency, net-rating timeline, and assist-network graphs are
+          in the iOS app.
+        </p>
+        <a
+          href={`dime://team/${team.id}`}
+          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-dime-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-dime-orange/90"
+        >
+          Open in Dime →
+        </a>
+      </section>
+    </main>
+  );
+}
+
+function StatCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
+      <p className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+        {label}
+      </p>
+      <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>
+    </div>
+  );
+}
+
+function formatSigned(n: number): string {
+  if (Number.isNaN(n)) return "—";
+  return n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1);
+}
