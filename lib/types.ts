@@ -76,10 +76,17 @@ export type Team = {
   netRating: number;
 };
 
+export type TeamSummary = {
+  id: string;
+  name: string;
+  abbreviation: string;
+  score: number;
+};
+
 export type Game = {
   id: string;
-  homeTeamId: string;
-  awayTeamId: string;
+  homeTeam: TeamSummary;
+  awayTeam: TeamSummary;
   homeScore: number;
   awayScore: number;
   status: "scheduled" | "live" | "final";
@@ -87,4 +94,33 @@ export type Game = {
   timeRemaining: string | null;
   gameDate: string;
   arena: string;
+};
+
+export type QuarterScore = {
+  quarter: number;
+  homeScore: number;
+  awayScore: number;
+};
+
+export type WinProbabilityPoint = {
+  minute: number;
+  quarter: number;
+  homeWinProbability: number;
+};
+
+export type PlayerLeader = {
+  playerId: string;
+  playerName: string;
+  teamAbbreviation: string;
+  points: number;
+  rebounds: number;
+  assists: number;
+};
+
+export type GameDetail = {
+  game: Game;
+  quarterScores: QuarterScore[];
+  winProbability: WinProbabilityPoint[];
+  homeLeaders: PlayerLeader[];
+  awayLeaders: PlayerLeader[];
 };
