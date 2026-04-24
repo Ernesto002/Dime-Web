@@ -4,16 +4,257 @@
 
 :root {
   color-scheme: dark;
+  --dime-orange: #e8593c;
+  --dime-court: #c68642;
+  --ink: #0b0b0d;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pointer-x: 50%;
+  --pointer-y: 50%;
 }
 
 html,
 body {
-  background-color: #0b0b0d;
+  background-color: var(--ink);
   color: #f5f5f7;
+  overflow-x: hidden;
 }
 
-/* Disable touch highlight on iOS — marketing pages look cleaner without it */
 a,
 button {
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(232, 89, 60, 0.35);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Keyframes
+ *  - No filter/blur animations here. Blur is fine as a static value on
+ *    a promoted layer; animating it re-rasterizes every frame.
+ * ------------------------------------------------------------------ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mesh-drift-a {
+  0%, 100% { transform: translate3d(-8%, -4%, 0) scale(1); }
+  50%      { transform: translate3d(6%, 8%, 0) scale(1.15); }
+}
+
+@keyframes mesh-drift-b {
+  0%, 100% { transform: translate3d(12%, 6%, 0) scale(1.1); }
+  50%      { transform: translate3d(-8%, -10%, 0) scale(0.95); }
+}
+
+@keyframes mesh-drift-c {
+  0%, 100% { transform: translate3d(-4%, 10%, 0) scale(0.9); }
+  50%      { transform: translate3d(10%, -6%, 0) scale(1.2); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes live-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.88); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: var(--dash, 1000); }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes ticker-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Entrance — opacity + transform only (no filter:blur). blur is the
+ *  most expensive CSS property on scroll; animating it kills scroll fps.
+ * ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 600ms var(--ease-out-expo),
+    transform 600ms var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Grain — fixed layer behind content, ships as inline SVG */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Spotlight — smaller radius, sits on its own layer to avoid full-viewport
+ * repaint. Only updated by a throttled pointermove handler (no rAF loop). */
+.spotlight {
+  background: radial-gradient(
+    380px circle at var(--pointer-x) var(--pointer-y),
+    rgba(232, 89, 60, 0.09),
+    transparent 55%
+  );
+  transform: translateZ(0);
+  will-change: background;
+}
+
+/* Glass card — solid tinted bg, NO backdrop-filter.
+ * backdrop-filter is the most expensive paint-time op; multiplied across
+ * every card it destroys scroll fps on devices without discrete GPUs. */
+.glass {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.01) 100%),
+    rgba(14, 14, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%),
+    rgba(14, 14, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+}
+
+/* Marquee — pause on container hover */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tilt — GPU transform only */
+.tilt {
+  transform: perspective(1200px)
+             rotateX(var(--ry, 0deg))
+             rotateY(var(--rx, 0deg))
+             translateZ(0);
+  transition: transform 250ms var(--ease-out-expo);
+  transform-style: preserve-3d;
+}
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(255, 255, 255, 0.07),
+    transparent 55%
+  );
+  opacity: var(--lo, 0);
+  transition: opacity 250ms var(--ease-out-expo);
+}
+
+/* Live pulse dot */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ff453a;
+  box-shadow: 0 0 8px rgba(255, 69, 58, 0.8);
+  animation: live-dot 1.4s ease-in-out infinite;
+}
+
+/* Button shine */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-shine:hover::before {
+  transform: translateX(120%);
+}
+
+/* Off-screen sections skip layout+paint until near viewport.
+ * Modern browsers only; unsupported browsers ignore the prop. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
