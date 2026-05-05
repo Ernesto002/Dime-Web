@@ -12,7 +12,10 @@ import { SiteFoot } from "@/components/SiteFoot";
  */
 
 export const metadata: Metadata = {
-  title: "Support · Dime",
+  // Bare title — layout's `title.template: "%s · Dime"` adds " · Dime"
+  // automatically. Specifying "Support · Dime" here double-stamps to
+  // "Support · Dime · Dime" (regression caught post-deploy 2026-05-05).
+  title: "Support",
   description:
     "Get help with Dime — contact, common questions, and how to report issues.",
   alternates: { canonical: "https://dimestats.app/support" },

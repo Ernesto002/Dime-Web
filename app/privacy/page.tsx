@@ -12,7 +12,10 @@ import { SiteFoot } from "@/components/SiteFoot";
  */
 
 export const metadata: Metadata = {
-  title: "Privacy · Dime",
+  // Bare title — layout's `title.template: "%s · Dime"` adds " · Dime"
+  // automatically. Specifying "Privacy · Dime" here double-stamps to
+  // "Privacy · Dime · Dime" (regression caught post-deploy 2026-05-05).
+  title: "Privacy",
   description:
     "Dime collects nothing. Read the full privacy policy for the iOS app.",
   alternates: { canonical: "https://dimestats.app/privacy" },
