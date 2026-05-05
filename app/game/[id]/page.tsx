@@ -28,13 +28,34 @@ export async function generateMetadata({
   try {
     const detail = await api.game(id);
     const g = detail.game;
+    const matchup = `${g.awayTeam.abbreviation} @ ${g.homeTeam.abbreviation}`;
+    const description = `${g.awayTeam.name} vs ${g.homeTeam.name} · ${
+      g.status === "final"
+        ? `Final: ${g.awayScore}-${g.homeScore}`
+        : "Live scores, win probability, and quarter-by-quarter flow"
+    }`;
+    // Title strategy mirrors the player + team routes — bare page title
+    // to let the layout template add " · Dime"; explicit OG/Twitter
+    // titles + images because those blocks don't merge from the layout.
     return {
-      title: `${g.awayTeam.abbreviation} @ ${g.homeTeam.abbreviation} — Dime`,
-      description: `${g.awayTeam.name} vs ${g.homeTeam.name} · ${
-        g.status === "final"
-          ? `Final: ${g.awayScore}-${g.homeScore}`
-          : "Live scores, win probability, and quarter-by-quarter flow"
-      }`,
+      title: matchup,
+      description,
+      openGraph: {
+        title: `${matchup} · Dime`,
+        description,
+        url: `/game/${g.id}`,
+        type: "article",
+        siteName: "Dime",
+        images: [
+          { url: "/og.png", width: 1200, height: 630, alt: `${matchup} · Dime` },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${matchup} · Dime`,
+        description,
+        images: ["/og.png"],
+      },
     };
   } catch {
     return { title: "Game — Dime" };

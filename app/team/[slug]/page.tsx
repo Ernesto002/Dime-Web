@@ -17,9 +17,30 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const team = await api.team(slug);
+    const fullName = `${team.city} ${team.name}`;
+    const description = `Live record, net rating, and conference rank for the ${fullName}.`;
+    // Title strategy mirrors the player route — bare page title to let
+    // the layout template add " · Dime", explicit OG/Twitter titles +
+    // images because those blocks don't merge from the layout.
     return {
-      title: `${team.city} ${team.name} — Dime`,
-      description: `Live record, net rating, and conference rank for the ${team.city} ${team.name}.`,
+      title: fullName,
+      description,
+      openGraph: {
+        title: `${fullName} · Dime`,
+        description,
+        url: `/team/${team.id}`,
+        type: "website",
+        siteName: "Dime",
+        images: [
+          { url: "/og.png", width: 1200, height: 630, alt: `${fullName} · Dime` },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${fullName} · Dime`,
+        description,
+        images: ["/og.png"],
+      },
     };
   } catch {
     return { title: "Team — Dime" };

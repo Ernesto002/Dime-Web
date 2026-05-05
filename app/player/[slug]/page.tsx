@@ -19,9 +19,37 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const player = await api.player(slug);
+    const description = `Advanced stats, proprietary metrics, and shot chart for ${player.fullName}, ${player.position} for the ${player.teamName}.`;
+    // Override the layout-level OG + Twitter cards so paste-into-Twitter
+    // / iMessage / Slack shows the player name + description, not the
+    // generic landing card.
+    //
+    // Title strategy: page `title` is bare ("Aaron Gordon") because the
+    // layout's `title.template: "%s · Dime"` wraps it; specifying
+    // "Aaron Gordon — Dime" here would double-stamp to "Aaron Gordon —
+    // Dime · Dime". OG/Twitter titles are absolute strings since their
+    // metadata blocks are NOT inherited from the layout (Next.js
+    // replaces, not merges, when a child specifies openGraph/twitter).
+    // Same goes for `images` — must be explicit here or it drops.
     return {
-      title: `${player.fullName} — Dime`,
-      description: `Advanced stats, proprietary metrics, and shot chart for ${player.fullName}, ${player.position} for the ${player.teamName}.`,
+      title: player.fullName,
+      description,
+      openGraph: {
+        title: `${player.fullName} · Dime`,
+        description,
+        url: `/player/${player.id}`,
+        type: "profile",
+        siteName: "Dime",
+        images: [
+          { url: "/og.png", width: 1200, height: 630, alt: `${player.fullName} · Dime` },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${player.fullName} · Dime`,
+        description,
+        images: ["/og.png"],
+      },
     };
   } catch {
     return { title: "Player — Dime" };

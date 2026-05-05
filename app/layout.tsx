@@ -40,21 +40,29 @@ export const metadata: Metadata = {
     title: "Dime · NBA analytics for serious fans",
     description:
       "Free NBA analytics iOS app. Seven proprietary metrics, pregame previews, Lock Screen live scores.",
+    // /og.png is 1200x630 — the standard OG card aspect ratio. Pairs with
+    // `twitter.card = "summary_large_image"` below for wide social previews
+    // everywhere. Per-entity routes (player / team / game) override this
+    // image AND the title/description in their own `generateMetadata`.
     images: [
       {
-        url: "/brand/dime-appicon-1024.png",
-        width: 1024,
-        height: 1024,
+        url: "/og.png",
+        width: 1200,
+        height: 630,
         alt: "Dime · NBA analytics for serious fans",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    // summary_large_image renders the 1200x630 card prominently in tweets,
+    // iMessage previews, Slack unfurls. The previous "summary" variant
+    // showed only a small square thumbnail — visually weaker for a content
+    // site whose pages are meant to be shared.
+    card: "summary_large_image",
     title: "Dime · NBA analytics for serious fans",
     description:
       "Free NBA analytics iOS app. Seven proprietary metrics, pregame previews, Lock Screen live scores.",
-    images: ["/brand/dime-appicon-1024.png"],
+    images: ["/og.png"],
   },
   icons: {
     icon: [
