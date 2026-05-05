@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { Rule } from "@/components/Rule";
 import { RotatingReadout } from "@/components/RotatingReadout";
 import { LiveTicker } from "@/components/LiveTicker";
+import { SiteFoot } from "@/components/SiteFoot";
 
 export default function LandingPage() {
   return (
@@ -654,40 +655,10 @@ function CtaSection() {
 }
 
 /* ============================================================ Footer */
-function SiteFoot() {
-  return (
-    <footer className="relative border-t border-film-hairline bg-film-ink px-8 py-10 sm:px-12">
-      <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <img
-            src="/brand/dime-symbol.png"
-            alt=""
-            aria-hidden="true"
-            width={48}
-            height={48}
-            className="h-12 w-12 opacity-45"
-            decoding="async"
-            loading="lazy"
-          />
-          <span className="label-mono text-film-cream/45">
-            Built on No Sleep &nbsp;·&nbsp; © {new Date().getFullYear()}
-          </span>
-        </div>
-        <nav className="flex items-center gap-8">
-          <a href="#metrics" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
-            Metrics
-          </a>
-          <a href="#ios" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
-            Why iOS
-          </a>
-          <a href="#inside" className="label-mono text-film-cream/45 transition-colors hover:text-film-cream">
-            Inside
-          </a>
-        </nav>
-      </div>
-    </footer>
-  );
-}
+// SiteFoot extracted to `components/SiteFoot.tsx` so the legal pages
+// (/privacy, /support) can render the same chrome without duplicating
+// the markup. Removing the local copy keeps a single source of truth
+// for the footer's nav links + © line.
 
 /* ============================================================ Bits */
 function AppStoreIcon() {
