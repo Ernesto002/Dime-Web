@@ -87,7 +87,7 @@ export default async function PlayerPage({
         <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl">
           {player.fullName}
         </h1>
-        <p className="mt-3 text-sm text-white/60">
+        <p className="mt-3 text-sm text-film-cream/60">
           {player.age} yrs · {formatHeight(player.heightInches)} ·{" "}
           {player.weightLbs} lb · {player.yearsExperience} yr exp
         </p>
@@ -119,7 +119,7 @@ function Section({
 }) {
   return (
     <section className="mt-16">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-white/50">
+      <h2 className="text-xs font-semibold uppercase tracking-widest text-film-cream/50">
         {title}
       </h2>
       <div className="mt-4">{children}</div>
@@ -153,9 +153,9 @@ function StatsGrid({
       {rows.map(([label, value]) => (
         <li
           key={label}
-          className="rounded-lg border border-white/10 bg-white/[0.02] p-3"
+          className="rounded-lg border border-film-hairline bg-film-graphite/40 p-3"
         >
-          <p className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+          <p className="text-[10px] font-mono uppercase tracking-wider text-film-cream/50">
             {label}
           </p>
           <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
@@ -199,7 +199,7 @@ function MetricsGrid({
       {rows.map(({ key, label, value }) => (
         <li
           key={key}
-          className="rounded-lg border border-white/10 bg-white/[0.02] p-4"
+          className="rounded-lg border border-film-hairline bg-film-graphite/40 p-4"
         >
           <div className="flex items-baseline justify-between">
             <p className="text-xs font-semibold uppercase tracking-wider text-dime-orange">
@@ -209,7 +209,7 @@ function MetricsGrid({
               {formatMetric(key, value)}
             </p>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-white/60">
+          <p className="mt-2 text-xs leading-relaxed text-film-cream/60">
             {explanations[key] ?? ""}
           </p>
         </li>
@@ -220,7 +220,7 @@ function MetricsGrid({
 
 function Breadcrumb({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} className="text-sm text-white/50 hover:text-white/80">
+    <a href={href} className="text-sm text-film-cream/50 hover:text-film-cream/80">
       {label}
     </a>
   );
@@ -229,7 +229,7 @@ function Breadcrumb({ href, label }: { href: string; label: string }) {
 function OpenInAppCTA({ path, label }: { path: string; label: string }) {
   return (
     <div className="mt-16 rounded-xl border border-dime-orange/30 bg-dime-orange/5 p-6 text-center">
-      <p className="text-sm text-white/70">
+      <p className="text-sm text-film-cream/70">
         Prefer the full experience? Shot charts, radar plots, and Live
         Activities are in the iOS app.
       </p>

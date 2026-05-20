@@ -65,7 +65,7 @@ export default async function TeamPage({
 
   return (
     <main className="mx-auto max-w-4xl px-6 pb-24 pt-12">
-      <a href="/" className="text-sm text-white/50 hover:text-white/80">
+      <a href="/" className="text-sm text-film-cream/50 hover:text-film-cream/80">
         ← Dime home
       </a>
 
@@ -83,7 +83,7 @@ export default async function TeamPage({
           <h1 className="mt-1 text-4xl font-bold tracking-tight sm:text-5xl">
             {team.city} {team.name}
           </h1>
-          <p className="mt-2 text-sm text-white/60">{team.arenaName}</p>
+          <p className="mt-2 text-sm text-film-cream/60">{team.arenaName}</p>
         </div>
       </header>
 
@@ -104,7 +104,7 @@ export default async function TeamPage({
       </section>
 
       <section className="mt-16 rounded-xl border border-dime-orange/30 bg-dime-orange/5 p-6 text-center">
-        <p className="text-sm text-white/70">
+        <p className="text-sm text-film-cream/70">
           Lineup efficiency, net-rating timeline, and assist-network graphs are
           in the iOS app.
         </p>
@@ -121,8 +121,8 @@ export default async function TeamPage({
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
-      <p className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+    <div className="rounded-lg border border-film-hairline bg-film-graphite/40 p-4">
+      <p className="text-[10px] font-mono uppercase tracking-wider text-film-cream/50">
         {label}
       </p>
       <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>

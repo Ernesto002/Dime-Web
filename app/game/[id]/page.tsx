@@ -82,7 +82,7 @@ export default async function GamePage({
 
   return (
     <main className="mx-auto max-w-4xl px-6 pb-24 pt-12">
-      <a href="/" className="text-sm text-white/50 hover:text-white/80">
+      <a href="/" className="text-sm text-film-cream/50 hover:text-film-cream/80">
         ← Dime home
       </a>
 
@@ -114,12 +114,12 @@ export default async function GamePage({
 
       {detail.quarterScores.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-white/50">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-film-cream/50">
             By quarter
           </h2>
           <table className="mt-4 w-full border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-white/50">
+              <tr className="border-b border-film-hairline text-xs uppercase text-film-cream/50">
                 <th className="py-2 text-left"></th>
                 {detail.quarterScores.map((q) => (
                   <th key={q.quarter} className="py-2 text-right tabular-nums">
@@ -160,7 +160,7 @@ export default async function GamePage({
 
       {(isLive || !isFinal) && (
         <section className="mt-16 rounded-xl border border-dime-orange/30 bg-dime-orange/5 p-6 text-center">
-          <p className="text-sm text-white/70">
+          <p className="text-sm text-film-cream/70">
             Win-probability chart, momentum tracker, and Lock Screen live
             scores are in the iOS app.
           </p>
@@ -192,7 +192,7 @@ function TeamBlock({
   return (
     <div className={`flex-1 ${alignRight ? "text-right" : ""}`}>
       <p className="text-4xl font-bold tracking-tight">{abbr}</p>
-      <p className="mt-1 text-sm text-white/60">{name}</p>
+      <p className="mt-1 text-sm text-film-cream/60">{name}</p>
       {showScore && (
         <p className="mt-2 text-5xl font-bold tabular-nums">{score}</p>
       )}
@@ -212,7 +212,7 @@ function StatusBadge({
   if (status === "final") {
     return (
       <div className="text-center">
-        <p className="text-xs font-semibold uppercase text-white/50">Final</p>
+        <p className="text-xs font-semibold uppercase text-film-cream/50">Final</p>
       </div>
     );
   }
@@ -223,7 +223,7 @@ function StatusBadge({
           Q{quarter ?? 0} · LIVE
         </p>
         {timeRemaining && (
-          <p className="mt-1 font-mono text-sm tabular-nums text-white/70">
+          <p className="mt-1 font-mono text-sm tabular-nums text-film-cream/70">
             {timeRemaining}
           </p>
         )}
@@ -232,7 +232,7 @@ function StatusBadge({
   }
   return (
     <div className="text-center">
-      <p className="text-xs font-semibold uppercase text-white/50">Tipoff</p>
+      <p className="text-xs font-semibold uppercase text-film-cream/50">Tipoff</p>
     </div>
   );
 }
@@ -247,7 +247,7 @@ function QuarterRow({
   total: number;
 }) {
   return (
-    <tr className="border-b border-white/5">
+    <tr className="border-b border-film-hairline">
       <td className="py-3 font-mono font-semibold">{label}</td>
       {scores.map((s, i) => (
         <td key={i} className="py-3 text-right tabular-nums">
@@ -276,14 +276,14 @@ function LeadersBlock({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold uppercase tracking-widest text-white/50">
+      <h3 className="text-xs font-semibold uppercase tracking-widest text-film-cream/50">
         {team} leaders
       </h3>
       <ul className="mt-3 space-y-2">
         {leaders.slice(0, 3).map((l) => (
           <li
             key={l.playerId}
-            className="flex items-baseline justify-between rounded-md border border-white/10 bg-white/[0.02] px-4 py-3"
+            className="flex items-baseline justify-between rounded-md border border-film-hairline bg-film-graphite/40 px-4 py-3"
           >
             <a
               href={`/player/${l.playerId}/`}
@@ -291,7 +291,7 @@ function LeadersBlock({
             >
               {l.playerName}
             </a>
-            <p className="font-mono text-xs tabular-nums text-white/70">
+            <p className="font-mono text-xs tabular-nums text-film-cream/70">
               {l.points} / {l.rebounds}r / {l.assists}a
             </p>
           </li>
