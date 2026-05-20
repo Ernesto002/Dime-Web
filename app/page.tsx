@@ -1,13 +1,6 @@
-import {
-  PROPRIETARY_METRICS,
-  IOS_NATIVE_FEATURES,
-  APP_TEASERS,
-  SAMPLE_PREVIEW,
-} from "@/lib/content";
+import { PROPRIETARY_METRICS } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { Rule } from "@/components/Rule";
-import { RotatingReadout } from "@/components/RotatingReadout";
-import { LiveTicker } from "@/components/LiveTicker";
 import { SiteFoot } from "@/components/SiteFoot";
 
 export default function LandingPage() {
@@ -16,12 +9,13 @@ export default function LandingPage() {
       <Nav />
       <main className="relative">
         <Hero />
-        <PreviewVoice />
-        <Metrics />
-        <NativeFeatures />
-        <AppTeasers />
+        <ExplainsTheWhy />
+        <PredictsTonight />
+        <TwoTakes />
+        <SecondScreen />
+        <EveryGame />
+        <FreeForever />
       </main>
-      <CtaSection />
       <SiteFoot />
     </>
   );
@@ -30,647 +24,609 @@ export default function LandingPage() {
 /* ============================================================ Nav */
 function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-center gap-10 px-8 py-5 sm:px-12">
+    <header
+      className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/70"
+      style={{ backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
+    >
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-10 px-8 py-4 sm:px-12">
         <a href="/" aria-label="Dime" className="inline-flex">
           <img
             src="/brand/dime-lockup-dark-transparent.png"
             alt="Dime"
-            className="h-10 w-auto sm:h-12"
+            className="h-8 w-auto"
             decoding="async"
           />
         </a>
-        <NavLink href="#metrics">Metrics</NavLink>
-        <NavLink href="#ios">Why iOS</NavLink>
-        <NavLink href="#inside">Inside the app</NavLink>
-        <a
-          href="#download"
-          className="label-mono text-dime-orange transition-opacity hover:opacity-75"
-        >
-          ↓ Get Dime
-        </a>
+        <AppStoreBadge size="sm" />
       </nav>
     </header>
   );
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="label-mono text-film-cream/60 transition-colors hover:text-film-cream"
-    >
-      {children}
-    </a>
-  );
-}
-
-/* ============================================================ Hero */
+/* ============================================================ 1. Hero */
 function Hero() {
   return (
     <section className="relative min-h-[92vh] w-full overflow-hidden border-b border-film-hairline px-8 sm:px-12">
-      {/* The symbol — outline-only, bleeds top-right, structural not decorative */}
+      {/* Outline symbol bleeds top-right — structural */}
       <img
         src="/brand/dime-symbol.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-[760px] w-[760px] max-w-none select-none opacity-[0.07]"
+        className="pointer-events-none absolute -right-24 -top-24 h-[760px] w-[760px] max-w-none select-none opacity-[0.06]"
         decoding="async"
       />
 
-      {/* Top strip — real lockup on the left, domain label on the right */}
-      <div className="relative z-10 flex items-center justify-between pt-10">
-        <img
-          src="/brand/dime-lockup-dark-transparent.png"
-          alt="Dime"
-          className="h-24 w-auto sm:h-32 lg:h-40"
-          decoding="async"
-        />
-        <span className="label-mono hidden text-film-cream/40 sm:block">
-          dimestats.app
-        </span>
-      </div>
+      <div className="relative z-10 grid min-h-[88vh] gap-12 pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+        {/* Left: copy + CTAs */}
+        <div className="flex flex-col justify-center pb-16 pt-4 sm:pb-20">
+          <Reveal>
+            <div className="flex items-center gap-2">
+              <span className="relative inline-flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-dime-orange opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-dime-orange" />
+              </span>
+              <span className="label-mono text-film-cream/65">
+                In TestFlight now · iOS 17+ · free, forever
+              </span>
+            </div>
+          </Reveal>
 
-      {/* Headline — bottom-left anchor */}
-      <div className="relative z-10 flex min-h-[72vh] flex-col justify-end pb-16 pt-16 sm:pb-20">
-        <h1 className="font-display text-[clamp(4rem,12vw,11rem)] font-black uppercase leading-[0.88] tracking-[-0.01em] text-film-cream">
-          The app<br />
-          that watches<br />
-          <span className="text-dime-orange">with you</span>
-        </h1>
+          <Reveal delay={80}>
+            <h1 className="mt-8 font-display text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-[0.86] tracking-[-0.01em] text-film-cream">
+              Dime is the<br />
+              film room.<br />
+              <span className="text-dime-orange">Free.</span>
+            </h1>
+          </Reveal>
 
-        <p className="mt-8 max-w-xl text-balance font-sans text-base leading-relaxed text-film-cream/70">
-          Seven proprietary metrics nobody else computes. Pregame previews on
-          every game. Live scores on the Lock Screen. Built for the fan who
-          watches every closeout possession.
-        </p>
+          <Reveal delay={160}>
+            <p className="mt-8 max-w-xl text-balance font-sans text-lg leading-relaxed text-film-cream/70">
+              The stats your group chat keeps arguing about, finally in one
+              place. Free, no ads, forever.
+            </p>
+          </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a
-            href="#download"
-            className="label-mono inline-flex items-center gap-3 text-dime-orange transition-opacity hover:opacity-75"
-          >
-            Get Dime <span aria-hidden="true">→</span>
-          </a>
-          <span className="label-mono text-film-cream/55">
-            Free on iOS · TestFlight now
-          </span>
+          <Reveal delay={220}>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <AppStoreBadge />
+              <a
+                href="#demo"
+                className="label-mono inline-flex items-center gap-3 rounded-full border border-film-hairline px-5 py-3 text-film-cream/75 transition hover:border-film-cream/30 hover:text-film-cream"
+              >
+                Watch the 60-second demo
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </Reveal>
         </div>
-      </div>
 
-      {/* Bottom-right rotating readout */}
-      <div className="absolute bottom-10 right-8 z-10 hidden md:block sm:right-12">
-        <RotatingReadout />
+        {/* Right: iPhone frame with screenshot */}
+        <div className="relative hidden h-full items-center justify-center lg:flex">
+          <PhoneFrame>
+            <img
+              src="/screenshots/playerdetail-v2.png"
+              alt="Player detail in the Dime app"
+              className="h-full w-full object-cover object-top"
+              decoding="async"
+              loading="lazy"
+            />
+          </PhoneFrame>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ============================================================ Preview voice */
-function PreviewVoice() {
+function PhoneFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="relative aspect-[9/19.5] w-[320px] overflow-hidden rounded-[44px] border border-film-cream/20 bg-film-ink shadow-2xl"
+      style={{ transform: "scale(0.96)" }}
+    >
+      <div className="absolute left-1/2 top-2 z-20 h-6 w-32 -translate-x-1/2 rounded-full bg-black" />
+      <div className="absolute inset-[6px] overflow-hidden rounded-[38px] bg-film-ink">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ 2. Explains the why */
+function ExplainsTheWhy() {
+  const heroMetric = PROPRIETARY_METRICS[0]; // Gravity
+  const smallMetrics = PROPRIETARY_METRICS.slice(1, 7);
+
   return (
     <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
-      <Reveal>
-        <div className="label-mono text-dime-orange">01 · Voice</div>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
-          Context the<br />
-          box score misses.
-        </h2>
-      </Reveal>
-      <Reveal delay={140}>
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
-          Every game on the slate gets a pregame read, a live update, and a
-          recap. Written fresh before tipoff with the matchup context that
-          actually matters.
-        </p>
-      </Reveal>
+      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-24">
+        <div>
+          <Reveal>
+            <div className="label-mono text-dime-orange">01 · The moat</div>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+              It explains the{" "}
+              <em className="not-italic text-dime-orange">why</em>,<br />
+              not just the what.
+            </h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
+              Other apps tell you Wemby went for 27 and 12 last night. Dime
+              tells you <strong className="text-film-cream">how</strong> —
+              five blocks in 28 minutes, eleven more drives deterred than the
+              average center, finishing every transition the Spurs got.{" "}
+              Seven new ways to see the game, explained in plain English.
+            </p>
+          </Reveal>
+        </div>
 
-      <Reveal delay={220}>
-        <div className="mt-16 max-w-4xl pr-8">
-          <div className="label-mono flex items-center gap-3 text-dime-orange">
-            <span className="live-dot" />
-            {SAMPLE_PREVIEW.matchup}
-          </div>
-          <blockquote className="mt-6 font-display text-[clamp(1.75rem,3.8vw,3rem)] font-bold uppercase leading-[1.05] tracking-[-0.005em] text-film-cream">
-            &ldquo;{SAMPLE_PREVIEW.body}&rdquo;
-          </blockquote>
-          <div className="mt-8 flex items-center justify-between border-t border-film-hairline pt-4">
-            <span className="label-mono text-film-cream/45">
-              Daily refresh · Live updates every quarter
-            </span>
-            <span className="label-mono text-film-cream/45">Apr 23, 2026</span>
+        <div className="grid gap-3">
+          <Reveal delay={120}>
+            <MetricCardHero metric={heroMetric} />
+          </Reveal>
+          <div className="grid grid-cols-2 gap-3">
+            {smallMetrics.map((m, i) => (
+              <Reveal key={m.key} delay={180 + i * 40}>
+                <MetricCardSmall metric={m} />
+              </Reveal>
+            ))}
           </div>
         </div>
-      </Reveal>
-
-      <Reveal delay={300}>
-        <div className="mt-24 grid gap-12 border-t border-film-hairline pt-14 md:grid-cols-3 md:gap-10">
-          {/* Player spotlight */}
-          <div>
-            <div className="label-mono text-dime-orange">Player · Spotlight</div>
-            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
-              LeBron James
-            </h4>
-            <p className="label-mono mt-3 text-film-cream/50">
-              LAL · F · #23 · 41 yrs
-            </p>
-            <dl className="mt-8 grid grid-cols-2 gap-y-3 font-mono text-sm">
-              <StatRow k="PPG" v="24.1" />
-              <StatRow k="APG" v="7.2" />
-              <StatRow k="RPG" v="7.8" />
-              <StatRow k="FG%" v="51.2" />
-              <StatRow k="3P%" v="36.4" />
-              <StatRow k="USG%" v="28.5" />
-            </dl>
-            <div className="mt-8 border-t border-film-hairline pt-5">
-              <p className="label-mono mb-4 text-film-cream/45">Proprietary</p>
-              <dl className="grid grid-cols-2 gap-y-3 font-mono text-sm">
-                <StatRow k="Gravity" v="74" />
-                <StatRow k="Clutch Δ" v="+3.1" tone="pos" />
-                <StatRow k="Creation" v="82" />
-                <StatRow k="Shot Qual" v="+1.2" tone="pos" />
-              </dl>
-            </div>
-          </div>
-
-          {/* Team */}
-          <div>
-            <div className="label-mono text-dime-orange">Team · Season</div>
-            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
-              Los Angeles Lakers
-            </h4>
-            <p className="label-mono mt-3 text-film-cream/50">
-              5 seed · West · 82 GP
-            </p>
-            <dl className="mt-8 grid grid-cols-2 gap-y-3 font-mono text-sm">
-              <StatRow k="Record" v="48–34" />
-              <StatRow k="Home" v="27–14" />
-              <StatRow k="Away" v="21–20" />
-              <StatRow k="Net Rtg" v="+3.2" tone="pos" />
-              <StatRow k="Off Rtg" v="117.1" />
-              <StatRow k="Def Rtg" v="113.9" />
-              <StatRow k="Pace" v="99.4" />
-              <StatRow k="Clutch" v="26–14" />
-            </dl>
-            <div className="mt-8 border-t border-film-hairline pt-5">
-              <p className="label-mono mb-4 text-film-cream/45">vs DEN · Season</p>
-              <dl className="grid grid-cols-2 gap-y-3 font-mono text-sm">
-                <StatRow k="Series" v="2–2" />
-                <StatRow k="Net Rtg" v="−1.7" tone="neg" />
-              </dl>
-            </div>
-          </div>
-
-          {/* Postseason */}
-          <div>
-            <div className="label-mono text-dime-orange">Postseason · Round 1</div>
-            <h4 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
-              LAL 2 — DEN 1
-            </h4>
-            <p className="label-mono mt-3 text-film-cream/50">
-              Best of 7 · West bracket
-            </p>
-            <ul className="mt-8 space-y-4 font-mono text-sm">
-              <GameRow label="G1 · @ DEN" score="L 108–115" tone="neg" />
-              <GameRow label="G2 · @ DEN" score="W 112–110" tone="pos" />
-              <GameRow label="G3 · home" score="W 118–112" tone="pos" />
-              <li className="flex justify-between border-t border-film-hairline pt-4">
-                <span className="text-film-cream/45">G4 · Sat 4/25</span>
-                <span className="tabular-nums text-dime-orange">10:30 ET</span>
-              </li>
-            </ul>
-            <div className="mt-8 border-t border-film-hairline pt-5">
-              <p className="label-mono mb-3 text-film-cream/45">Projection</p>
-              <p className="text-sm leading-relaxed text-film-cream/70">
-                Monte Carlo has the series closing in 6 at 44%. A Game 4 win
-                puts the Lakers at 71% to advance.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
 
-function StatRow({
-  k,
-  v,
-  tone = "neutral",
-}: {
-  k: string;
-  v: string;
-  tone?: "pos" | "neg" | "neutral";
-}) {
-  const toneClass =
-    tone === "pos"
-      ? "text-stat-positive"
-      : tone === "neg"
-        ? "text-stat-negative"
-        : "text-film-cream";
+function MetricCardHero({ metric }: { metric: (typeof PROPRIETARY_METRICS)[number] }) {
   return (
-    <>
-      <dt className="text-film-cream/45">{k}</dt>
-      <dd className={`text-right tabular-nums ${toneClass}`}>{v}</dd>
-    </>
+    <div className="rounded-2xl border border-film-hairline bg-film-graphite/40 p-6">
+      <div className="flex items-baseline justify-between">
+        <span className="label-mono text-film-cream/55">
+          {metric.name.toUpperCase()}
+        </span>
+        <span className="label-mono text-dime-orange">A+</span>
+      </div>
+      <div className="mt-3 flex items-baseline gap-3">
+        <span className="font-display text-6xl font-black text-dime-orange">
+          7.8
+        </span>
+        <span className="label-mono text-stat-positive">+0.4 vs L20</span>
+      </div>
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-film-cream/55">
+        {metric.description}
+      </p>
+    </div>
   );
 }
 
-function GameRow({
-  label,
-  score,
-  tone,
-}: {
-  label: string;
-  score: string;
-  tone: "pos" | "neg";
-}) {
-  const toneClass = tone === "pos" ? "text-stat-positive" : "text-stat-negative";
-  return (
-    <li className="flex justify-between">
-      <span className="text-film-cream/45">{label}</span>
-      <span className={`tabular-nums ${toneClass}`}>{score}</span>
-    </li>
-  );
-}
-
-/* ============================================================ Metrics */
-function Metrics() {
-  const demos: Record<string, { value: string; tag: string; positive: boolean }> = {
-    gravity: { value: "78", tag: "ELITE", positive: true },
-    clutch: { value: "+6.2", tag: "PRESSURE UP", positive: true },
-    load: { value: "61", tag: "WARNING", positive: false },
-    shot_quality: { value: "+1.6", tag: "OVERPERFORMING", positive: true },
-    creation: { value: "82", tag: "PRIMARY", positive: true },
-    defense: { value: "+2.1", tag: "RIM SHRINKS", positive: true },
-    aging: { value: "+0.3", tag: "HOLDING UP", positive: true },
+function MetricCardSmall({ metric }: { metric: (typeof PROPRIETARY_METRICS)[number] }) {
+  const demoValue: Record<string, string> = {
+    clutch: "+1.4",
+    load: "0.74",
+    shot_quality: "+0.4",
+    creation: "0.42",
+    defense: "+2.7",
+    aging: "+1.4",
+  };
+  const grade: Record<string, string> = {
+    clutch: "B",
+    load: "B+",
+    shot_quality: "A−",
+    creation: "B",
+    defense: "A+",
+    aging: "A+",
   };
 
   return (
-    <section
-      id="metrics"
-      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
-    >
-      {/* Vertical chapter marker */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-8 top-12 hidden select-none font-display text-[120px] font-black uppercase leading-none tracking-tight text-film-hairline md:block"
-        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-      >
-        Metrics
+    <div className="rounded-xl border border-film-hairline bg-film-graphite/40 p-4">
+      <div className="flex items-baseline justify-between">
+        <span className="label-mono text-film-cream/55">
+          {metric.name.toUpperCase()}
+        </span>
+        <span className="label-mono text-film-cream/70">
+          {grade[metric.key] ?? "B"}
+        </span>
       </div>
-
-      <Reveal>
-        <div className="label-mono text-dime-orange">02 · The moat</div>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
-          Seven metrics<br />
-          nobody else computes.
-        </h2>
-      </Reveal>
-      <Reveal delay={140}>
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
-          Every metric has a plain-English explanation built in. Tap any badge
-          in the app to see exactly how the number is derived from raw data.
-        </p>
-      </Reveal>
-
-      <div className="mt-16">
-        <Rule strong />
-        <ul>
-          {PROPRIETARY_METRICS.map((m, i) => {
-            const d = demos[m.key];
-            const tone = d.positive ? "text-stat-positive" : "text-stat-negative";
-            return (
-              <li key={m.key}>
-                <Reveal delay={i * 30}>
-                  <div className="grid grid-cols-[56px_1fr] items-baseline gap-x-6 py-8 md:grid-cols-[80px_1.2fr_1fr_180px]">
-                    <span className="font-mono text-3xl font-medium text-dime-orange md:text-4xl">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-[1] tracking-tight text-film-cream">
-                        {m.name}
-                      </h3>
-                      <p className="label-mono mt-3 text-film-cream/45">
-                        Range · {m.range}
-                      </p>
-                    </div>
-                    <p className="col-span-2 mt-4 max-w-xl text-sm leading-relaxed text-film-cream/65 md:col-span-1 md:col-start-3 md:mt-0">
-                      {m.description}
-                    </p>
-                    <div className="col-span-2 mt-5 flex items-baseline gap-3 md:col-span-1 md:col-start-4 md:mt-0 md:justify-end">
-                      <span
-                        className={`font-mono text-3xl font-medium tabular-nums ${tone}`}
-                      >
-                        {d.value}
-                      </span>
-                      <span className={`label-mono ${tone}`}>{d.tag}</span>
-                    </div>
-                  </div>
-                </Reveal>
-                <Rule />
-              </li>
-            );
-          })}
-        </ul>
+      <div className="mt-2 font-mono text-2xl font-medium tabular-nums text-film-cream">
+        {demoValue[metric.key] ?? "—"}
       </div>
+    </div>
+  );
+}
 
-      <div className="mt-16 max-w-3xl">
-        <p className="text-sm leading-relaxed text-film-cream/55">
-          Plus the composites built on top of these: projection cones, archetype
-          clusters, matchup edge. Computed nightly against every possession in
-          the 2025–26 season.
-        </p>
+/* ============================================================ 3. Predicts tonight */
+function PredictsTonight() {
+  return (
+    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-24">
+        {/* Left: viz */}
+        <Reveal>
+          <ProjectionCone />
+        </Reveal>
+
+        {/* Right: copy */}
+        <div>
+          <Reveal>
+            <div className="label-mono text-dime-orange">02 · Tonight</div>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+              Predicts tonight.<br />
+              <span className="text-dime-orange">Shows its work.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
+              Every player gets a projection cone — a 10th to 90th percentile
+              band for points, rebounds, assists, blocks, steals. Plus tonight's
+              MVP odds when they're meaningful. Nightly Monte Carlo against
+              every possession this season.
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ============================================================ Why iOS */
-function NativeFeatures() {
+function ProjectionCone() {
+  // Static SVG mock of a projection cone — replicates the iOS p10/p50/p90 row.
+  const rows = [
+    { label: "PTS", lo: 20, mid: 27, hi: 34, max: 36, accent: true, chip: "MVP 6.4%" },
+    { label: "REB", lo: 6, mid: 12, hi: 18, max: 20, accent: false },
+    { label: "AST", lo: 1, mid: 4, hi: 8, max: 10, accent: false },
+    { label: "BLK", lo: 0, mid: 3, hi: 8, max: 10, accent: false },
+    { label: "STL", lo: 0, mid: 1, hi: 4, max: 6, accent: false },
+  ];
+  return (
+    <div className="rounded-2xl border border-film-hairline bg-film-graphite/40 p-6">
+      <div className="flex items-baseline justify-between">
+        <div className="label-mono text-film-cream/55">TONIGHT · VS DEN</div>
+        <div className="label-mono text-film-cream/40">p10 · p50 · p90</div>
+      </div>
+      <div className="mt-6 space-y-4">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-center gap-4">
+            <div
+              className={`w-10 font-mono text-xs font-medium ${r.accent ? "text-dime-orange" : "text-film-cream/65"}`}
+            >
+              {r.label}
+            </div>
+            <div className="relative h-3 flex-1">
+              <div className="absolute inset-y-1/2 left-0 right-0 h-px bg-film-hairline" />
+              <div
+                className={`absolute inset-y-0 rounded-full ${r.accent ? "bg-dime-orange/35" : "bg-film-cream/15"}`}
+                style={{
+                  left: `${(r.lo / r.max) * 100}%`,
+                  width: `${((r.hi - r.lo) / r.max) * 100}%`,
+                }}
+              />
+              <div
+                className="absolute inset-y-0 w-[2px] bg-film-cream"
+                style={{ left: `calc(${(r.mid / r.max) * 100}% - 1px)` }}
+              />
+            </div>
+            <div
+              className={`w-8 text-right font-mono text-sm font-medium tabular-nums ${r.accent ? "text-dime-orange" : "text-film-cream"}`}
+            >
+              {r.mid}
+            </div>
+            {r.chip && (
+              <div className="label-mono rounded-full bg-dime-orange/20 px-2 py-0.5 text-dime-orange">
+                {r.chip}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ 4. Two takes */
+function TwoTakes() {
+  return (
+    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <div className="label-mono text-dime-orange">03 · Calibration</div>
+        </Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+            Two takes on<br />
+            <span className="text-dime-orange">every game.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
+            We show the NBA's win-probability curve alongside Dime's v3 model so
+            you can see where they agree, where they disagree, and where the
+            edge lives.
+          </p>
+        </Reveal>
+      </div>
+
+      <Reveal delay={220}>
+        <div className="mx-auto mt-16 max-w-4xl">
+          <WinProbabilityChart />
+          <div className="mt-6 flex justify-center gap-8">
+            <Legend swatchClass="border-t-2 border-dashed border-film-cream/55 w-6" label="NBA 78%" />
+            <Legend swatchClass="border-t-2 border-dime-orange w-6" label="Dime 81%" />
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function WinProbabilityChart() {
+  // Static SVG of two WP curves — NBA dashed gray + Dime solid orange.
+  const w = 800;
+  const h = 220;
+  const points = (offset: number, jitter: number) =>
+    Array.from({ length: 50 }, (_, i) => {
+      const x = (i / 49) * w;
+      const t = i / 49;
+      const base = 0.5 + Math.sin(t * Math.PI * 1.8) * 0.18 + offset;
+      const noise = Math.sin(t * Math.PI * 7) * jitter;
+      const y = h - (base + noise) * (h * 0.8) - h * 0.1;
+      return `${x},${y.toFixed(1)}`;
+    }).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full">
+      <line
+        x1={0}
+        x2={w}
+        y1={h / 2}
+        y2={h / 2}
+        stroke="rgba(242,238,230,0.06)"
+        strokeWidth="1"
+      />
+      <polyline
+        points={points(0.16, 0.02)}
+        fill="none"
+        stroke="rgba(242,238,230,0.55)"
+        strokeWidth="2"
+        strokeDasharray="6 6"
+      />
+      <polyline
+        points={points(0.22, 0.015)}
+        fill="none"
+        stroke="#E8540A"
+        strokeWidth="2.5"
+      />
+    </svg>
+  );
+}
+
+function Legend({ swatchClass, label }: { swatchClass: string; label: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className={swatchClass} />
+      <span className="label-mono text-film-cream/70">{label}</span>
+    </div>
+  );
+}
+
+/* ============================================================ 5. Second screen */
+function SecondScreen() {
   return (
     <section
       id="ios"
-      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
+      className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
     >
-      <Reveal>
-        <div className="label-mono text-dime-orange">03 · Why iOS</div>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
-          Things a web app<br />
-          physically can&apos;t do.
-        </h2>
-      </Reveal>
-
-      <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-12">
-        {/* Left — Dynamic Island mock */}
-        <Reveal delay={120}>
-          <div className="relative">
-            <div className="label-mono text-film-cream/45">
-              LOCK SCREEN · LIVE ACTIVITY
-            </div>
-            <div className="mt-8 flex justify-center pt-8">
-              <DynamicIslandMock />
-            </div>
-            <p className="mx-auto mt-12 max-w-sm text-center text-sm leading-relaxed text-film-cream/65">
-              Score, quarter, clock, and win probability on the Lock Screen and
-              Dynamic Island the entire game. Updates every 30 seconds via push.
-            </p>
-          </div>
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <div className="label-mono text-dime-orange">04 · iOS native</div>
         </Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+            Built for the<br />
+            <span className="text-dime-orange">second screen.</span>
+          </h2>
+        </Reveal>
+      </div>
 
-        {/* Right — numbered capabilities */}
-        <div className="mt-16 md:mt-24">
-          {IOS_NATIVE_FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 60}>
-              <div className="py-6">
-                <div className="flex items-baseline gap-5">
-                  <span className="font-mono text-xl text-dime-orange">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-film-cream md:text-3xl">
-                    {f.title}
-                  </h3>
-                </div>
-                <p className="mt-3 pl-10 text-sm leading-relaxed text-film-cream/65">
-                  {f.description}
-                </p>
-              </div>
-              <Rule />
-            </Reveal>
-          ))}
-        </div>
+      <div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
+        <Reveal delay={120}>
+          <SecondScreenCard
+            mockup={<WidgetMock />}
+            caption="Glance from your home screen."
+          />
+        </Reveal>
+        <Reveal delay={180}>
+          <SecondScreenCard
+            mockup={<LiveActivityMock />}
+            caption="Watch from the lock screen."
+          />
+        </Reveal>
+        <Reveal delay={240}>
+          <SecondScreenCard
+            mockup={<DynamicIslandMock />}
+            caption="Live in the Dynamic Island."
+          />
+        </Reveal>
       </div>
     </section>
+  );
+}
+
+function SecondScreenCard({
+  mockup,
+  caption,
+}: {
+  mockup: React.ReactNode;
+  caption: string;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <div className="flex h-44 items-center justify-center">{mockup}</div>
+      <p className="text-center text-sm leading-relaxed text-film-cream/70">
+        {caption}
+      </p>
+    </div>
+  );
+}
+
+function WidgetMock() {
+  return (
+    <div className="aspect-square w-36 rounded-2xl bg-film-graphite p-3">
+      <div className="label-mono text-film-cream/55">LAL @ DEN</div>
+      <div className="mt-1 flex items-baseline gap-2">
+        <span className="font-mono text-3xl font-medium tabular-nums text-film-cream">
+          102
+        </span>
+        <span className="font-mono text-xl text-film-cream/55">–</span>
+        <span className="font-mono text-3xl font-medium tabular-nums text-dime-orange">
+          104
+        </span>
+      </div>
+      <div className="mt-2 label-mono text-dime-orange">● Q3 8:42</div>
+      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-film-hairline">
+        <div className="h-full w-[62%] bg-dime-orange" />
+      </div>
+    </div>
+  );
+}
+
+function LiveActivityMock() {
+  return (
+    <div className="w-56 rounded-2xl border border-film-hairline bg-black p-3">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="h-6 w-6 rounded bg-film-graphite" />
+          <span className="font-mono text-xs font-semibold text-film-cream">
+            LAL
+          </span>
+        </div>
+        <span className="label-mono text-dime-orange">● Q3 8:42</span>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs font-semibold text-film-cream">
+            DEN
+          </span>
+          <div className="h-6 w-6 rounded bg-film-graphite" />
+        </div>
+      </div>
+      <div className="mt-2 flex items-center justify-between">
+        <span className="font-mono text-2xl font-medium tabular-nums text-film-cream">
+          102
+        </span>
+        <span className="font-mono text-2xl font-medium tabular-nums text-dime-orange">
+          104
+        </span>
+      </div>
+      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-film-hairline">
+        <div className="h-full w-[62%] bg-dime-orange" />
+      </div>
+    </div>
   );
 }
 
 function DynamicIslandMock() {
   return (
-    <div
-      className="relative flex items-center gap-4 rounded-full bg-black px-6 py-3 ring-1 ring-film-hairline"
-      style={{ minWidth: 300 }}
-    >
-      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-black ring-1 ring-dime-orange/40">
-        <img
-          src="/brand/dime-symbol-64.png"
-          alt=""
-          width={22}
-          height={22}
-          className="h-[22px] w-[22px]"
-          decoding="async"
-          loading="lazy"
-        />
-      </div>
-      <div className="flex flex-1 flex-col gap-1">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[13px] font-semibold tabular-nums text-film-cream">
-            NYK 98 &middot; ATL 102
-          </span>
-          <span className="label-mono text-dime-orange">
-            <span className="live-dot mr-1.5 inline-block align-middle" />
-            LIVE
-          </span>
-        </div>
-        <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-film-hairline">
-          <div
-            className="absolute inset-y-0 left-0 bg-dime-orange"
-            style={{ width: "62%" }}
-          />
-        </div>
-        <div className="flex items-center justify-between font-mono text-[10px] text-film-cream/55">
-          <span>Q4 · 2:48</span>
-          <span>WIN % 62</span>
-        </div>
-      </div>
+    <div className="flex items-center justify-center gap-3 rounded-full bg-black px-5 py-3 text-film-cream">
+      <span className="font-mono text-xs font-semibold">LAL</span>
+      <span className="font-mono text-sm tabular-nums">102–104</span>
+      <span className="font-mono text-xs font-semibold">DEN</span>
+      <span className="label-mono text-dime-orange">● Q3</span>
     </div>
   );
 }
 
-/* ============================================================ Inside the app */
-function AppTeasers() {
-  // 2x2 asymmetric editorial grid — alternating wide/narrow.
+/* ============================================================ 6. Every game */
+function EveryGame() {
   const cells = [
-    { ...APP_TEASERS[0], span: "wide" },
-    { ...APP_TEASERS[1], span: "narrow" },
-    { ...APP_TEASERS[2], span: "narrow" },
-    { ...APP_TEASERS[3], span: "wide" },
-    { ...APP_TEASERS[4], span: "wide" },
-    { ...APP_TEASERS[5], span: "narrow" },
+    { value: "50,012", label: "games" },
+    { value: "5,797", label: "players" },
+    { value: "45", label: "seasons" },
+    { value: "8", label: "metrics" },
   ];
-
   return (
-    <section
-      id="inside"
-      className="cv-auto relative scroll-mt-24 border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
-    >
-      <Reveal>
-        <div className="label-mono text-dime-orange">04 · Inside</div>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
-          The full picture<br />
-          lives on your phone.
-        </h2>
-      </Reveal>
-      <Reveal delay={140}>
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-film-cream/65">
-          This site surfaces the premise. Everything below runs inside the app
-          against live NBA data.
-        </p>
-      </Reveal>
+    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <div className="label-mono text-dime-orange">05 · Scale</div>
+        </Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+            Every game.<br />
+            Every season.<br />
+            <span className="text-dime-orange">Every era.</span>
+          </h2>
+        </Reveal>
+      </div>
 
-      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-5">
+      <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-px bg-film-hairline">
         {cells.map((c, i) => (
-          <Reveal
-            key={c.title}
-            delay={i * 50}
-            className={
-              c.span === "wide" ? "md:col-span-3" : "md:col-span-2"
-            }
-          >
-            <div className="h-full">
-              <div className="label-mono text-dime-orange">
-                {String(i + 1).padStart(2, "0")}
+          <Reveal key={c.label} delay={120 + i * 60}>
+            <div className="bg-film-ink p-10 text-center">
+              <div className="font-mono text-5xl font-medium tabular-nums text-film-cream sm:text-6xl">
+                {c.value}
               </div>
-              <h3 className="mt-4 font-display text-3xl font-bold uppercase leading-[1] tracking-tight text-film-cream md:text-4xl">
-                {c.title}
-              </h3>
-              <Rule className="mt-6" />
-              <p className="mt-5 text-sm leading-relaxed text-film-cream/65">
-                {c.description}
-              </p>
+              <div className="label-mono mt-3 text-film-cream/55">
+                {c.label}
+              </div>
             </div>
           </Reveal>
         ))}
       </div>
-
-      <div className="mt-20 flex items-center gap-4">
-        <p className="label-mono text-film-cream/50">Every pixel</p>
-        <Rule className="max-w-[120px]" />
-        <p className="label-mono text-film-cream/50">runs on real data</p>
-      </div>
-
-      <div className="mt-12 grid grid-cols-3 gap-10 md:max-w-lg">
-        <StatBig label="Proprietary metrics" value={7} />
-        <StatBig label="Teams tracked" value={30} />
-        <StatBig label="Live-poll cadence" value={30} suffix="s" />
-      </div>
     </section>
   );
 }
 
-function StatBig({
-  label,
-  value,
-  suffix = "",
-}: {
-  label: string;
-  value: number;
-  suffix?: string;
-}) {
-  return (
-    <div>
-      <p className="font-mono text-4xl font-medium tabular-nums text-film-cream">
-        <LiveTicker value={value} suffix={suffix} />
-      </p>
-      <p className="label-mono mt-2 text-film-cream/45">{label}</p>
-    </div>
-  );
-}
-
-/* ============================================================ CTA */
-function CtaSection() {
+/* ============================================================ 7. Free forever */
+function FreeForever() {
   return (
     <section
       id="download"
-      className="relative flex min-h-[100vh] w-full items-center overflow-hidden bg-dime-orange px-8 py-24 sm:px-16"
+      className="cv-auto relative border-b border-film-hairline px-8 pb-32 pt-32 sm:px-12"
     >
-      {/* Basketball half-court — line art, 3-pt arc opens toward the headline */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 470 500"
-        fill="none"
-        stroke="#000"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="pointer-events-none absolute right-4 top-[40%] h-[52vw] max-h-[560px] w-auto -translate-y-1/2 select-none sm:right-10"
-      >
-        {/* Court boundary */}
-        <rect x="2" y="2" width="466" height="496" />
-        {/* Half-court line — partial center circle on the left edge */}
-        <path d="M 2 190 A 60 60 0 0 1 2 310" />
-        {/* 3-point line — corner lines + arc */}
-        <path d="M 470 30 L 328 30 A 237.5 237.5 0 0 0 328 470 L 470 470" />
-        {/* Paint / key */}
-        <rect x="280" y="170" width="190" height="160" />
-        {/* Free-throw circle */}
-        <circle cx="280" cy="250" r="60" />
-        {/* Restricted-area arc */}
-        <path d="M 417.5 210 A 40 40 0 0 0 417.5 290" />
-        {/* Rim */}
-        <circle cx="417.5" cy="250" r="9" />
-        {/* Backboard */}
-        <line x1="430" y1="220" x2="430" y2="280" strokeWidth="5" />
-      </svg>
-
-      <div className="relative z-10 w-full">
-        <h2 className="font-display text-[clamp(6rem,18vw,16rem)] font-black uppercase leading-[0.85] tracking-[-0.02em] text-black">
-          Dime<br />
-          is<br />
-          free.
-        </h2>
-        <p className="mt-10 max-w-lg font-sans text-lg leading-relaxed text-black/80">
-          No ads. No paywall. No subscription. NBA analytics for people who
-          actually watch the game.
-        </p>
-
-        <div className="mt-12 flex flex-wrap items-center gap-6">
-          <a
-            href="#"
-            aria-label="Download Dime on the App Store"
-            className="inline-flex items-center gap-3 rounded-md bg-black px-6 py-4 text-white transition-transform hover:-translate-y-0.5"
-          >
-            <AppStoreIcon />
-            <span className="flex flex-col items-start leading-tight">
-              <span className="text-[10px] font-normal opacity-70">
-                Download on the
-              </span>
-              <span className="text-lg font-semibold">App Store</span>
-            </span>
-          </a>
-          <span className="label-mono text-black/70">
-            Coming soon · TestFlight open
-          </span>
-        </div>
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <h2 className="font-display text-[clamp(3rem,7vw,6rem)] font-black uppercase leading-[0.92] tracking-[-0.01em] text-film-cream">
+            Free. Forever.<br />
+            <span className="text-dime-orange">No ads.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
+            Built by one person on a single server. Always free, no ads, no
+            upsell.
+          </p>
+        </Reveal>
+        <Reveal delay={200}>
+          <div className="mt-10 flex justify-center">
+            <AppStoreBadge />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/* ============================================================ Footer */
-// SiteFoot extracted to `components/SiteFoot.tsx` so the legal pages
-// (/privacy, /support) can render the same chrome without duplicating
-// the markup. Removing the local copy keeps a single source of truth
-// for the footer's nav links + © line.
-
-/* ============================================================ Bits */
-function AppStoreIcon() {
+/* ============================================================ Shared */
+function AppStoreBadge({ size = "md" }: { size?: "sm" | "md" }) {
+  const sm = size === "sm";
   return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
+    <a
+      href="https://testflight.apple.com/"
+      className={`label-mono inline-flex items-center gap-3 rounded-full bg-film-cream text-film-ink transition hover:bg-film-cream/90 ${
+        sm ? "px-4 py-2" : "px-6 py-3.5"
+      }`}
     >
-      <path d="M17.05 20.28c-.98.95-2.05.88-3.08.41-1.09-.47-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.41C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+      <AppStoreGlyph size={sm ? 16 : 20} />
+      <span className={sm ? "text-[10px]" : ""}>
+        {sm ? "Get on TestFlight" : "Get Dime on iOS"}
+      </span>
+    </a>
+  );
+}
+
+function AppStoreGlyph({ size = 20 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M17.05 12.04c-.03-3.13 2.55-4.63 2.67-4.71-1.45-2.12-3.71-2.41-4.51-2.44-1.92-.19-3.74 1.13-4.71 1.13-.98 0-2.47-1.11-4.07-1.08-2.09.03-4.03 1.22-5.11 3.1-2.18 3.78-.56 9.36 1.57 12.42 1.04 1.5 2.27 3.18 3.87 3.12 1.56-.06 2.15-1.01 4.04-1.01 1.88 0 2.42 1.01 4.05.98 1.67-.03 2.73-1.51 3.75-3.02 1.18-1.74 1.67-3.44 1.69-3.53-.04-.02-3.23-1.24-3.26-4.96zM13.96 3.51c.85-1.05 1.43-2.51 1.27-3.97-1.23.05-2.74.82-3.62 1.86-.79.93-1.49 2.41-1.3 3.84 1.38.1 2.78-.7 3.65-1.73z" />
     </svg>
   );
 }
