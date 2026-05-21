@@ -4,6 +4,13 @@
 
 :root {
   color-scheme: dark;
+  /* Font families loaded at runtime via the <link> in app/layout.tsx (see the
+     note there — moved off next/font/google to stop build-time font fetches
+     hanging `next build`). Tailwind's fontFamily config maps font-display /
+     font-mono / font-sans onto these vars, with the static fallbacks below. */
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
   --dime-orange: #e8540a;
   --ink: #0f0f12;
   --graphite: #1c1c22;

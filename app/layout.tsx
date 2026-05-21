@@ -1,30 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-// Display — condensed sans for broadcast / scoreboard energy.
-const display = Barlow_Condensed({
-  weight: ["700", "800", "900"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-});
-
-// Mono — stat values, labels, anything computed.
-const mono = IBM_Plex_Mono({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-mono",
-});
-
-// Body — readable prose only.
-const body = Inter({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
+// Fonts load at RUNTIME via the <link> tags in <head> below, NOT through
+// next/font/google's build-time fetch. That build-time fetch has no timeout
+// and intermittently hung `next build` FOREVER under concurrency (9 weights
+// across 3 families fetched in a worker) — diagnosed 2026-05-21 after a string
+// of 0%-CPU build wedges traced via `sample` to the font loader. Runtime
+// loading keeps the exact families (Barlow Condensed / IBM Plex Mono / Inter)
+// with zero build-time network dependency, so the build can never hang on
+// fonts again. The browser fetches them on first paint instead. The
+// --font-display / --font-mono / --font-body CSS variables that Tailwind's
+// fontFamily config maps to are defined in globals.css :root.
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900" +
+  "&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dimestats.app"),
@@ -85,10 +74,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${mono.variable} ${body.variable} font-sans antialiased`}
-    >
+    <html lang="en" className="font-sans antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
       <body className="relative min-h-screen bg-film-ink text-film-cream">
         {children}
       </body>
