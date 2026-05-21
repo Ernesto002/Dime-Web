@@ -29,19 +29,49 @@ class ApiError extends Error {
   }
 }
 
+// A full `next build` fires hundreds of these fetches over the laptop →
+// Hetzner (Ashburn) link during static generation. Two failure modes bite:
+//   1. A slow/unresponsive API (e.g. a backend mid-restart) makes the bare
+//      `fetch` — which has NO default timeout — hang `next build` FOREVER at
+//      0% CPU. The per-attempt `AbortSignal.timeout` caps that.
+//   2. A single transient socket read-timeout (`ETIMEDOUT`) among hundreds of
+//      fetches otherwise crashes the whole build. The retry loop absorbs it.
+// On final failure the `safe*` wrappers (and per-page generateMetadata
+// try/catch) catch the throw and degrade to zero pre-rendered pages rather
+// than failing the build. Diagnosed 2026-05-21 after build hangs traced (via
+// `sample`) to an awaited fetch stuck in module eval, then an ETIMEDOUT crash.
+const _FETCH_TIMEOUT_MS = 15000;
+const _FETCH_ATTEMPTS = 3;
+
 async function fetchJson<T>(path: string): Promise<T> {
   const url = `${API_BASE}${path}`;
-  const res = await fetch(url, {
-    // `next build` in static-export mode caches these fetches in the build.
-    // Tagging them lets an ISR or on-demand revalidation pick them up later
-    // if we ever move off pure static.
-    next: { revalidate: 3600 },
-  });
-  if (!res.ok) {
-    throw new ApiError(res.status, path, await res.text().catch(() => ""));
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= _FETCH_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(url, {
+        // `next build` in static-export mode caches these fetches in the build.
+        // Tagging them lets an ISR or on-demand revalidation pick them up later
+        // if we ever move off pure static.
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(_FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) {
+        // HTTP errors are deterministic — surface immediately, don't retry.
+        throw new ApiError(res.status, path, await res.text().catch(() => ""));
+      }
+      const json = (await res.json()) as unknown;
+      return camelize<T>(json);
+    } catch (err) {
+      // Only transient network faults (ETIMEDOUT / ECONNRESET / AbortError)
+      // are worth another attempt; deterministic HTTP errors rethrow at once.
+      if (err instanceof ApiError) throw err;
+      lastErr = err;
+      if (attempt < _FETCH_ATTEMPTS) {
+        await new Promise((r) => setTimeout(r, 500 * attempt));
+      }
+    }
   }
-  const json = (await res.json()) as unknown;
-  return camelize<T>(json);
+  throw lastErr;
 }
 
 // The four route shapes the MVP pages need. Missing routes (search, leaderboard,
