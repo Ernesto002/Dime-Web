@@ -14,11 +14,11 @@ type FootVariant = "landing" | "legal";
 
 export function SiteFoot({ variant = "landing" }: { variant?: FootVariant } = {}) {
   return (
-    <footer className="relative border-t border-film-hairline bg-film-ink px-8 py-10 sm:px-12">
+    <footer className="relative bg-film-ink px-5 py-10 sm:px-12">
       <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <img
-            src="/brand/dime-symbol.png"
+            src="/brand/dime-symbol.png?v=20260521b"
             alt=""
             aria-hidden="true"
             width={48}

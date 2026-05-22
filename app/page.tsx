@@ -1,7 +1,13 @@
 import { PROPRIETARY_METRICS } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
-import { Rule } from "@/components/Rule";
 import { SiteFoot } from "@/components/SiteFoot";
+
+// Cache-bust token for brand image URLs. The 2026-05-21 deploy perm bug briefly
+// served these paths as a 404 HTML page with `Cache-Control: immutable, 1yr`,
+// so any browser that hit the site during that window has the broken response
+// pinned for a year. Bumping this query string gives the assets fresh URLs that
+// can't collide with the poisoned cache entries. Bump again if it ever recurs.
+const ASSET_V = "?v=20260521b";
 
 export default function LandingPage() {
   return (
@@ -25,14 +31,16 @@ export default function LandingPage() {
 function Nav() {
   return (
     <header
-      className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/70"
+      className="sticky top-0 z-50 bg-film-ink/70"
       style={{ backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-10 px-8 py-4 sm:px-12">
-        <a href="/" aria-label="Dime" className="inline-flex">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-4 sm:gap-10 sm:px-12">
+        <a href="/" aria-label="Dime" className="inline-flex shrink-0">
           <img
-            src="/brand/dime-lockup-dark-transparent.png"
+            src={`/brand/dime-lockup-dark-transparent.png${ASSET_V}`}
             alt="Dime"
+            width={120}
+            height={32}
             className="h-8 w-auto"
             decoding="async"
           />
@@ -46,13 +54,13 @@ function Nav() {
 /* ============================================================ 1. Hero */
 function Hero() {
   return (
-    <section className="relative min-h-[92vh] w-full overflow-hidden border-b border-film-hairline px-8 sm:px-12">
+    <section className="relative min-h-[88vh] w-full overflow-hidden px-5 sm:px-12">
       {/* Outline symbol bleeds top-right — structural */}
       <img
-        src="/brand/dime-symbol.png"
+        src={`/brand/dime-symbol.png${ASSET_V}`}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-[760px] w-[760px] max-w-none select-none opacity-[0.06]"
+        className="pointer-events-none absolute -right-20 -top-20 h-[420px] w-[420px] max-w-none select-none opacity-[0.05] sm:-right-24 sm:-top-24 sm:h-[760px] sm:w-[760px]"
         decoding="async"
       />
 
@@ -100,16 +108,10 @@ function Hero() {
           </Reveal>
         </div>
 
-        {/* Right: iPhone frame with screenshot */}
+        {/* Right: iPhone frame with an in-app mockup (CSS, no image asset) */}
         <div className="relative hidden h-full items-center justify-center lg:flex">
           <PhoneFrame>
-            <img
-              src="/screenshots/playerdetail-v2.png"
-              alt="Player detail in the Dime app"
-              className="h-full w-full object-cover object-top"
-              decoding="async"
-              loading="lazy"
-            />
+            <PlayerDetailMock />
           </PhoneFrame>
         </div>
       </div>
@@ -119,13 +121,85 @@ function Hero() {
 
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className="relative aspect-[9/19.5] w-[320px] overflow-hidden rounded-[44px] border border-film-cream/20 bg-film-ink shadow-2xl"
-      style={{ transform: "scale(0.96)" }}
-    >
-      <div className="absolute left-1/2 top-2 z-20 h-6 w-32 -translate-x-1/2 rounded-full bg-black" />
+    <div className="relative aspect-[9/19.5] w-[300px] overflow-hidden rounded-[44px] border border-film-cream/15 bg-film-ink shadow-2xl">
+      <div className="absolute left-1/2 top-2 z-20 h-6 w-28 -translate-x-1/2 rounded-full bg-black" />
       <div className="absolute inset-[6px] overflow-hidden rounded-[38px] bg-film-ink">
         {children}
+      </div>
+    </div>
+  );
+}
+
+// Self-contained CSS mockup of the iOS player-detail screen — replaces the
+// missing /screenshots/playerdetail-v2.png so the hero phone always renders
+// something real. Mirrors the V2 detail surface: hero name, Dime Rating banner,
+// proprietary-metric grid, a mini projection-cone row.
+function PlayerDetailMock() {
+  const metrics = [
+    { k: "GRAVITY", v: "7.8", g: "A+" },
+    { k: "CLUTCH", v: "+1.4", g: "B" },
+    { k: "DEFENSE", v: "+2.7", g: "A+" },
+    { k: "LOAD", v: "0.74", g: "B+" },
+  ];
+  return (
+    <div className="flex h-full flex-col bg-gradient-to-b from-film-graphite to-film-ink">
+      {/* hero band */}
+      <div className="relative px-4 pb-3 pt-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-dime-orange/25 to-transparent" />
+        <div className="relative">
+          <div className="label-mono text-film-cream/55">SAS · #1 · F-C</div>
+          <div className="mt-1 font-display text-3xl font-black uppercase leading-none text-film-cream">
+            Victor<br />Wembanyama
+          </div>
+        </div>
+      </div>
+      {/* Dime rating banner */}
+      <div className="mx-4 mt-1 flex items-center justify-between rounded-xl bg-film-graphite/70 px-4 py-3">
+        <span className="label-mono text-film-cream/55">DIME RATING</span>
+        <span className="font-display text-4xl font-black leading-none text-dime-orange">
+          +8.4
+        </span>
+      </div>
+      {/* metric grid */}
+      <div className="mt-3 grid grid-cols-2 gap-2 px-4">
+        {metrics.map((m) => (
+          <div key={m.k} className="rounded-lg bg-film-graphite/60 p-2.5">
+            <div className="flex items-baseline justify-between">
+              <span className="label-mono text-[8px] text-film-cream/50">{m.k}</span>
+              <span className="label-mono text-[8px] text-dime-orange">{m.g}</span>
+            </div>
+            <div className="mt-1 font-mono text-lg font-medium tabular-nums text-film-cream">
+              {m.v}
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* projection cone mini */}
+      <div className="mx-4 mt-3 rounded-xl bg-film-graphite/60 p-3">
+        <div className="label-mono text-[8px] text-film-cream/50">TONIGHT · VS DEN</div>
+        {[
+          { l: "PTS", lo: 18, hi: 52, mid: 62, w: 36 },
+          { l: "REB", lo: 30, hi: 50, mid: 48, w: 12 },
+          { l: "BLK", lo: 10, hi: 40, mid: 28, w: 6 },
+        ].map((r) => (
+          <div key={r.l} className="mt-2 flex items-center gap-2">
+            <span className="w-7 font-mono text-[9px] text-film-cream/65">{r.l}</span>
+            <div className="relative h-1.5 flex-1">
+              <div className="absolute inset-y-1/2 left-0 right-0 h-px bg-film-cream/10" />
+              <div
+                className="absolute inset-y-0 rounded-full bg-dime-orange/40"
+                style={{ left: `${r.lo}%`, right: `${100 - r.hi}%` }}
+              />
+              <div
+                className="absolute inset-y-0 w-px bg-film-cream"
+                style={{ left: `${r.mid}%` }}
+              />
+            </div>
+            <span className="w-5 text-right font-mono text-[9px] tabular-nums text-film-cream">
+              {r.w}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -137,7 +211,7 @@ function ExplainsTheWhy() {
   const smallMetrics = PROPRIETARY_METRICS.slice(1, 7);
 
   return (
-    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-24">
         <div>
           <Reveal>
@@ -238,7 +312,7 @@ function MetricCardSmall({ metric }: { metric: (typeof PROPRIETARY_METRICS)[numb
 /* ============================================================ 3. Predicts tonight */
 function PredictsTonight() {
   return (
-    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-24">
         {/* Left: viz */}
         <Reveal>
@@ -327,7 +401,7 @@ function ProjectionCone() {
 /* ============================================================ 4. Two takes */
 function TwoTakes() {
   return (
-    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
           <div className="label-mono text-dime-orange">03 · Calibration</div>
@@ -414,7 +488,7 @@ function SecondScreen() {
   return (
     <section
       id="ios"
-      className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12"
+      className="cv-auto relative scroll-mt-20 px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28"
     >
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
@@ -543,7 +617,7 @@ function EveryGame() {
     { value: "8", label: "metrics" },
   ];
   return (
-    <section className="cv-auto relative border-b border-film-hairline px-8 pb-28 pt-28 sm:px-12">
+    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
           <div className="label-mono text-dime-orange">05 · Scale</div>
@@ -557,11 +631,11 @@ function EveryGame() {
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-px bg-film-hairline">
+      <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:mt-16 sm:gap-4">
         {cells.map((c, i) => (
           <Reveal key={c.label} delay={120 + i * 60}>
-            <div className="bg-film-ink p-10 text-center">
-              <div className="font-mono text-5xl font-medium tabular-nums text-film-cream sm:text-6xl">
+            <div className="rounded-2xl bg-film-graphite/40 p-8 text-center sm:p-10">
+              <div className="font-mono text-4xl font-medium tabular-nums text-film-cream sm:text-6xl">
                 {c.value}
               </div>
               <div className="label-mono mt-3 text-film-cream/55">
@@ -580,7 +654,7 @@ function FreeForever() {
   return (
     <section
       id="download"
-      className="cv-auto relative border-b border-film-hairline px-8 pb-32 pt-32 sm:px-12"
+      className="cv-auto relative scroll-mt-20 px-5 pb-24 pt-24 sm:px-12 sm:pb-32 sm:pt-32"
     >
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>

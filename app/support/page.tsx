@@ -151,11 +151,11 @@ function FAQ({ q, children }: { q: string; children: React.ReactNode }) {
 
 function LegalNav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-film-hairline bg-film-ink/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-center px-8 py-5 sm:px-12">
+    <header className="sticky top-0 z-50 bg-film-ink/80 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-center px-5 py-5 sm:px-12">
         <a href="/" aria-label="Dime — home" className="inline-flex">
           <img
-            src="/brand/dime-lockup-dark-transparent.png"
+            src="/brand/dime-lockup-dark-transparent.png?v=20260521b"
             alt="Dime"
             className="h-10 w-auto sm:h-12"
             decoding="async"
