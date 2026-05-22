@@ -21,14 +21,17 @@ export const metadata: Metadata = {
     default: "Dime · NBA analytics for serious fans",
     template: "%s · Dime",
   },
+  // NOTE: "pregame previews" intentionally omitted — that feature isn't on the
+  // marketing page yet (removed 2026-05-22). Re-add here + add a page section
+  // when it ships.
   description:
-    "Free NBA analytics iOS app. Seven proprietary metrics nobody else computes, AI pregame previews, Lock Screen live scores. No paywall, no betting focus.",
+    "Free NBA analytics iOS app. Seven proprietary metrics nobody else computes, Lock Screen live scores. No paywall, no betting focus.",
   openGraph: {
     type: "website",
     siteName: "Dime",
     title: "Dime · NBA analytics for serious fans",
     description:
-      "Free NBA analytics iOS app. Seven proprietary metrics, pregame previews, Lock Screen live scores.",
+      "Free NBA analytics iOS app. Seven proprietary metrics, Lock Screen live scores.",
     // /og.png is 1200x630 — the standard OG card aspect ratio. Pairs with
     // `twitter.card = "summary_large_image"` below for wide social previews
     // everywhere. Per-entity routes (player / team / game) override this
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dime · NBA analytics for serious fans",
     description:
-      "Free NBA analytics iOS app. Seven proprietary metrics, pregame previews, Lock Screen live scores.",
+      "Free NBA analytics iOS app. Seven proprietary metrics, Lock Screen live scores.",
     images: ["/og.png"],
   },
   icons: {
