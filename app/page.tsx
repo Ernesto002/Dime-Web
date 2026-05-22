@@ -20,6 +20,8 @@ export default function LandingPage() {
         <TwoTakes />
         <SecondScreen />
         <EveryGame />
+        <Inside />
+        <Faq />
         <FreeForever />
       </main>
       <SiteFoot />
@@ -34,7 +36,7 @@ function Nav() {
       className="sticky top-0 z-50 bg-film-ink/70"
       style={{ backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-4 sm:gap-10 sm:px-12">
+      <nav className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-4 sm:gap-10 sm:px-12">
         <a href="/" aria-label="Dime" className="inline-flex shrink-0">
           <img
             src={`/brand/dime-lockup-dark-transparent.png${ASSET_V}`}
@@ -45,9 +47,24 @@ function Nav() {
             decoding="async"
           />
         </a>
-        <AppStoreBadge size="sm" />
+        <div className="hidden items-center gap-7 md:flex">
+          <NavLink href="#metrics">Metrics</NavLink>
+          <NavLink href="#ios">Why iOS</NavLink>
+          <NavLink href="#inside">Inside</NavLink>
+        </div>
       </nav>
     </header>
+  );
+}
+
+function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      className="label-mono text-film-cream/65 transition-colors hover:text-film-cream"
+    >
+      {children}
+    </a>
   );
 }
 
@@ -64,51 +81,26 @@ function Hero() {
         decoding="async"
       />
 
-      <div className="relative z-10 grid min-h-[88vh] gap-12 pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
-        {/* Left: copy + CTAs */}
+      <div className="relative z-10 mx-auto grid min-h-[88vh] max-w-[1440px] gap-12 pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+        {/* Left: copy */}
         <div className="flex flex-col justify-center pb-16 pt-4 sm:pb-20">
+          {/* "Film room" line demoted to an eyebrow tagline above the H1 */}
           <Reveal>
-            <div className="flex items-center gap-2">
-              <span className="relative inline-flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-dime-orange opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-dime-orange" />
-              </span>
-              <span className="label-mono text-film-cream/65">
-                In TestFlight now · iOS 17+ · free, forever
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h1 className="mt-8 font-display text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-[0.86] tracking-[-0.01em] text-film-cream">
-              Dime is the<br />
-              film room.<br />
-              <span className="text-dime-orange">Free.</span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <p className="mt-8 max-w-xl text-balance font-sans text-lg leading-relaxed text-film-cream/70">
-              The stats your group chat keeps arguing about, finally in one
-              place. Free, no ads, forever.
+            <p className="font-display text-2xl font-black uppercase leading-none tracking-[-0.01em] text-film-cream/45 sm:text-3xl">
+              Dime is the film room.
             </p>
           </Reveal>
 
-          <Reveal delay={220}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <AppStoreBadge />
-              <a
-                href="#demo"
-                className="label-mono inline-flex items-center gap-3 rounded-full border border-film-hairline px-5 py-3 text-film-cream/75 transition hover:border-film-cream/30 hover:text-film-cream"
-              >
-                Watch the 60-second demo
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+          <Reveal delay={80}>
+            <h1 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-film-cream">
+              The stats your group chat keeps arguing about, finally in one
+              place.{" "}
+              <span className="text-dime-orange">Free, no ads, forever.</span>
+            </h1>
           </Reveal>
         </div>
 
-        {/* Right: iPhone frame with an in-app mockup (CSS, no image asset) */}
+        {/* Right: iPhone frame with the CSS in-app mock */}
         <div className="relative hidden h-full items-center justify-center lg:flex">
           <PhoneFrame>
             <PlayerDetailMock />
@@ -130,9 +122,8 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Self-contained CSS mockup of the iOS player-detail screen — replaces the
-// missing /screenshots/playerdetail-v2.png so the hero phone always renders
-// something real. Mirrors the V2 detail surface: hero name, Dime Rating banner,
+// Self-contained CSS mockup of the iOS player-detail screen shown in the hero
+// phone. Mirrors the V2 detail surface: hero name, Dime Rating banner,
 // proprietary-metric grid, a mini projection-cone row.
 function PlayerDetailMock() {
   const metrics = [
@@ -211,8 +202,11 @@ function ExplainsTheWhy() {
   const smallMetrics = PROPRIETARY_METRICS.slice(1, 7);
 
   return (
-    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
-      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-24">
+    <section
+      id="metrics"
+      className="cv-auto relative scroll-mt-20 px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28"
+    >
+      <div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-24">
         <div>
           <Reveal>
             <div className="label-mono text-dime-orange">01 · The moat</div>
@@ -313,7 +307,7 @@ function MetricCardSmall({ metric }: { metric: (typeof PROPRIETARY_METRICS)[numb
 function PredictsTonight() {
   return (
     <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
-      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-24">
+      <div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-24">
         {/* Left: viz */}
         <Reveal>
           <ProjectionCone />
@@ -415,8 +409,8 @@ function TwoTakes() {
         <Reveal delay={160}>
           <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
             We show the NBA's win-probability curve alongside Dime's v3 model so
-            you can see where they agree, where they disagree, and where the
-            edge lives.
+            you can see where they agree and where the model and the consensus
+            disagree.
           </p>
         </Reveal>
       </div>
@@ -649,7 +643,85 @@ function EveryGame() {
   );
 }
 
-/* ============================================================ 7. Free forever */
+/* ============================================================ 7. Inside (provenance / trust) */
+function Inside() {
+  return (
+    <section
+      id="inside"
+      className="cv-auto relative scroll-mt-20 px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28"
+    >
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <div className="label-mono text-dime-orange">06 · Inside</div>
+        </Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-film-cream">
+            Built by one person.<br />
+            <span className="text-dime-orange">On a single server.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
+            Dime is one developer, one server, and a nightly pipeline against
+            every possession of the season. Always free, no ads, no upsell —
+            because there&rsquo;s no investor clock to answer to.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ FAQ */
+function Faq() {
+  // TODO(ernesto): tighten these scaffold answers. Native <details>/<summary>
+  // accordion — no JS, no new component.
+  const faqs = [
+    {
+      q: "Where does the data come from?",
+      a: "Official NBA play-by-play and box scores, plus historical archives going back to 1981. It refreshes nightly, and live games update on a roughly 15-second cadence.",
+    },
+    {
+      q: "How is this free if there are no ads?",
+      a: "Dime runs on a single small server and is built by one person. There's no ad tech, no tracking SDKs, and no plan to add either.",
+    },
+    {
+      q: "What about my privacy?",
+      a: "No account is required and your favorites stay on your device. Dime doesn't sell or share your data — the full policy is on the privacy page.",
+    },
+  ];
+  return (
+    <section className="cv-auto relative px-5 pb-20 pt-20 sm:px-12 sm:pb-28 sm:pt-28">
+      <div className="mx-auto max-w-3xl">
+        <Reveal>
+          <div className="label-mono text-center text-dime-orange">FAQ</div>
+        </Reveal>
+        <div className="mt-10 divide-y divide-film-hairline border-y border-film-hairline">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={80 + i * 60}>
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium text-film-cream marker:hidden">
+                  {f.q}
+                  <span
+                    aria-hidden="true"
+                    className="label-mono text-dime-orange transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-5 text-base leading-relaxed text-film-cream/70">
+                  {f.a}
+                </p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 8. Free forever (closing CTA) */
 function FreeForever() {
   return (
     <section
@@ -663,44 +735,8 @@ function FreeForever() {
             <span className="text-dime-orange">No ads.</span>
           </h2>
         </Reveal>
-        <Reveal delay={120}>
-          <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-film-cream/70">
-            Built by one person on a single server. Always free, no ads, no
-            upsell.
-          </p>
-        </Reveal>
-        <Reveal delay={200}>
-          <div className="mt-10 flex justify-center">
-            <AppStoreBadge />
-          </div>
-        </Reveal>
       </div>
     </section>
   );
 }
 
-/* ============================================================ Shared */
-function AppStoreBadge({ size = "md" }: { size?: "sm" | "md" }) {
-  const sm = size === "sm";
-  return (
-    <a
-      href="https://testflight.apple.com/"
-      className={`label-mono inline-flex items-center gap-3 rounded-full bg-film-cream text-film-ink transition hover:bg-film-cream/90 ${
-        sm ? "px-4 py-2" : "px-6 py-3.5"
-      }`}
-    >
-      <AppStoreGlyph size={sm ? 16 : 20} />
-      <span className={sm ? "text-[10px]" : ""}>
-        {sm ? "Get on TestFlight" : "Get Dime on iOS"}
-      </span>
-    </a>
-  );
-}
-
-function AppStoreGlyph({ size = 20 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
-      <path d="M17.05 12.04c-.03-3.13 2.55-4.63 2.67-4.71-1.45-2.12-3.71-2.41-4.51-2.44-1.92-.19-3.74 1.13-4.71 1.13-.98 0-2.47-1.11-4.07-1.08-2.09.03-4.03 1.22-5.11 3.1-2.18 3.78-.56 9.36 1.57 12.42 1.04 1.5 2.27 3.18 3.87 3.12 1.56-.06 2.15-1.01 4.04-1.01 1.88 0 2.42 1.01 4.05.98 1.67-.03 2.73-1.51 3.75-3.02 1.18-1.74 1.67-3.44 1.69-3.53-.04-.02-3.23-1.24-3.26-4.96zM13.96 3.51c.85-1.05 1.43-2.51 1.27-3.97-1.23.05-2.74.82-3.62 1.86-.79.93-1.49 2.41-1.3 3.84 1.38.1 2.78-.7 3.65-1.73z" />
-    </svg>
-  );
-}
