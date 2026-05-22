@@ -34,7 +34,12 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -80px 0px" },
+      // Reveal as content scrolls in, not when it's near-fully visible. The old
+      // -80px bottom margin delayed the trigger, leaving big black gaps between
+      // a section label and its content on short (≈697px) viewports. A small
+      // threshold + a +120px bottom margin fires the reveal just before the
+      // element reaches the fold (~40% in on a typical viewport).
+      { threshold: 0.1, rootMargin: "0px 0px 120px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
