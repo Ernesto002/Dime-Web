@@ -27,18 +27,22 @@ echo "==> Installing deps (if missing)"
 echo "==> Building static export"
 npm run build
 
+# Normalize permissions in out/ BEFORE syncing. `rsync -a` faithfully preserves
+# the local mode — e.g. an asset created by `cp`/`sips` under a 077 umask lands
+# as 600, which Caddy (a different user) can't read, so it silently serves the
+# 404 HTML fallback for that URL *with a 1yr immutable cache header*. Bit us
+# 2026-05-21 on the brand logo refresh. We do this locally rather than with
+# rsync's --chmod because macOS ships openrsync / rsync 2.6.9, neither of which
+# supports the `--chmod=D755,F644` (D/F type prefixes are an rsync 3.x feature).
+# Dirs need execute (755) to be traversable; files are world-readable (644).
+echo "==> Normalizing out/ permissions (755 dirs / 644 files)"
+find out -type d -exec chmod 755 {} +
+find out -type f -exec chmod 644 {} +
+
 # Next.js static export lands in `out/`. Trailing slash on rsync src so the
 # contents of out/ land in /opt/dime-web/ rather than creating a nested dir.
-#
-# --chmod=D755,F644 normalizes permissions on the wire regardless of the local
-# working-tree perms. Without it, `rsync -a` faithfully preserves a stray local
-# mode — e.g. an asset created by `cp`/`sips` under a 077 umask lands as 600,
-# which Caddy (a different user) can't read, so it silently serves the 404 HTML
-# fallback for that URL *with a 1yr immutable cache header*. Bit us 2026-05-21
-# on the brand logo refresh. Dirs need execute (755) to be traversable.
 echo "==> Syncing to $TARGET:/opt/dime-web/"
 rsync -avz --delete \
-  --chmod=D755,F644 \
   --exclude=".DS_Store" \
   out/ "$TARGET:/opt/dime-web/"
 
