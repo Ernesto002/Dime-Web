@@ -29,8 +29,16 @@ npm run build
 
 # Next.js static export lands in `out/`. Trailing slash on rsync src so the
 # contents of out/ land in /opt/dime-web/ rather than creating a nested dir.
+#
+# --chmod=D755,F644 normalizes permissions on the wire regardless of the local
+# working-tree perms. Without it, `rsync -a` faithfully preserves a stray local
+# mode — e.g. an asset created by `cp`/`sips` under a 077 umask lands as 600,
+# which Caddy (a different user) can't read, so it silently serves the 404 HTML
+# fallback for that URL *with a 1yr immutable cache header*. Bit us 2026-05-21
+# on the brand logo refresh. Dirs need execute (755) to be traversable.
 echo "==> Syncing to $TARGET:/opt/dime-web/"
 rsync -avz --delete \
+  --chmod=D755,F644 \
   --exclude=".DS_Store" \
   out/ "$TARGET:/opt/dime-web/"
 
@@ -42,5 +50,15 @@ echo "==> Smoke-testing /.well-known/apple-app-site-association Content-Type"
 curl -fsSL -D - -o /dev/null https://dimestats.app/.well-known/apple-app-site-association \
   | grep -i '^content-type:' \
   || { echo "AASA not served or wrong Content-Type" >&2; exit 1; }
+
+# A brand asset must serve as an image, not the HTML 404 fallback. Catches the
+# unreadable-file (perm) regression that a plain "HTTP 200" smoke test misses —
+# Caddy returns 200 + text/html for an asset it can't read. (added 2026-05-21)
+echo "==> Smoke-testing brand asset Content-Type"
+ASSET_CT=$(curl -fsSL -o /dev/null -w '%{content_type}' https://dimestats.app/brand/dime-symbol.png)
+case "$ASSET_CT" in
+  image/*) echo "  /brand/dime-symbol.png -> $ASSET_CT" ;;
+  *) echo "Brand asset served as '$ASSET_CT' (expected image/*) — likely an unreadable file falling back to the HTML 404. Check perms on the VM." >&2; exit 1 ;;
+esac
 
 echo "==> Done."
