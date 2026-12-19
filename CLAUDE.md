@@ -149,7 +149,7 @@ tiers:
 ### Deploy
 
 ```bash
-./deploy/redeploy-web.sh dime@5.78.193.3
+./deploy/redeploy-web.sh dime@<VM_IP>
 ```
 
 Runs `npm ci` (if missing), `npm run build`, rsyncs `out/` to `/opt/dime-web/`,
