@@ -1,5 +1,7 @@
 # Dime-Web
 
+**Status:** not live. The iOS app was not released on the App Store, and the server has been taken down.
+
 Marketing site + SEO-indexable deep pages for [Dime](https://dimestats.app),
 the iOS NBA analytics app. Built with Next.js 15 (App Router + static
 export), served from the existing Hetzner VM via Caddy alongside the
@@ -9,7 +11,7 @@ FastAPI backend.
 
 - Landing page converting visitors → App Store installs
 - `/player/{id}` / `/team/{id}` / `/game/{id}` SSR-at-build pages for Google
-  indexing + shareable links (coming next session)
+  indexing + shareable links (planned)
 - `/.well-known/apple-app-site-association` for iOS Universal Links
 
 Explicitly **not** a web port of the iOS app — Dime's moat is iOS-native

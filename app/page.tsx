@@ -674,8 +674,7 @@ function Inside() {
 
 /* ============================================================ FAQ */
 function Faq() {
-  // TODO(ernesto): tighten these scaffold answers. Native <details>/<summary>
-  // accordion — no JS, no new component.
+  // Native <details>/<summary> accordion — no JS, no new component.
   const faqs = [
     {
       q: "Where does the data come from?",
